@@ -12,6 +12,8 @@ installers). Mark each item with the build under test.
       embedded curriculum and search routes.
 - [ ] `python -m unittest discover -s tests` — P01–P05 and app/curriculum
       regressions pass.
+- [ ] `ctest --test-dir build/p01 --output-on-failure` — the C++23 replay
+      matches the Python expected traces.
 - [ ] `node --check ui/js/app.js` and `node --check ui/js/markdown.js`.
 - [ ] `cargo test --manifest-path src-tauri/Cargo.toml` — all Rust tests pass.
 - [ ] `npm run build` completes on Windows; macOS and Android jobs are green.

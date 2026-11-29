@@ -20,8 +20,12 @@ jobs:
           python-version: "3.12"
       - name: Verify document and bundle
         run: python tools/verify_content.py
+      - name: Verify curriculum
+        run: python tools/verify_curriculum.py
       - name: Verify update manifest
         run: python tools/make_manifest.py --check
+      - name: Run project and app regressions
+        run: python -m unittest discover -s tests -v
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -45,3 +49,15 @@ jobs:
           workspaces: src-tauri -> target
       - name: Unit tests
         run: cargo test --manifest-path src-tauri/Cargo.toml --locked
+
+  cpp:
+    name: C++23 replay (Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S curriculum/projects/P01-order-book/cpp -B build/p01 -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build/p01 --parallel 2
+      - name: Test
+        run: ctest --test-dir build/p01 --output-on-failure
