@@ -1,0 +1,128 @@
+{
+ "brl_carry": {
+  "hedged_return": 0.005243236467307177,
+  "scenarios": [
+   {
+    "pnl": -0.2646332105875071,
+    "return_pct": -0.25298868293106525,
+    "spot_end": 3.78,
+    "spot_move": -0.3
+   },
+   {
+    "pnl": -0.15300540354161984,
+    "return_pct": -0.14627278049264583,
+    "spot_end": 4.32,
+    "spot_move": -0.2
+   },
+   {
+    "pnl": -0.041377596495732805,
+    "return_pct": -0.03955687805422666,
+    "spot_end": 4.86,
+    "spot_move": -0.1
+   },
+   {
+    "pnl": 0.01443630702721066,
+    "return_pct": 0.013801073164982875,
+    "spot_end": 5.13,
+    "spot_move": -0.05
+   },
+   {
+    "pnl": 0.07025021055015435,
+    "return_pct": 0.06715902438419262,
+    "spot_end": 5.4,
+    "spot_move": 0.0
+   },
+   {
+    "pnl": 0.12606411407309803,
+    "return_pct": 0.12051697560340237,
+    "spot_end": 5.670000000000001,
+    "spot_move": 0.05
+   },
+   {
+    "pnl": 0.1818780175960415,
+    "return_pct": 0.1738749268226119,
+    "spot_end": 5.940000000000001,
+    "spot_move": 0.1
+   }
+  ]
+ },
+ "cip": [
+  {
+   "annualized_return": 0.0,
+   "basis_bp": 0.0,
+   "domestic_rate": 0.045,
+   "foreign_rate": 0.03,
+   "forward": 1.101397675108055,
+   "hedged_return": 0.0,
+   "name": "EUR/USD",
+   "rate_differential": -0.015,
+   "spot": 1.085
+  },
+  {
+   "annualized_return": -2.220446049250313e-16,
+   "basis_bp": 0.0,
+   "domestic_rate": 0.045,
+   "foreign_rate": 0.005,
+   "forward": 156.12161612885822,
+   "hedged_return": -2.220446049250313e-16,
+   "name": "USD/JPY",
+   "rate_differential": -0.04,
+   "spot": 150.0
+  },
+  {
+   "annualized_return": 0.005012520859401182,
+   "basis_bp": -50.0,
+   "domestic_rate": 0.045,
+   "foreign_rate": 0.11,
+   "forward": 5.0855284813549435,
+   "hedged_return": 0.005243236467307177,
+   "name": "USD/BRL",
+   "rate_differential": 0.065,
+   "spot": 5.4
+  },
+  {
+   "annualized_return": -0.0014988755622892258,
+   "basis_bp": 15.0,
+   "domestic_rate": 0.045,
+   "foreign_rate": 0.01,
+   "forward": 0.909979350479125,
+   "hedged_return": -0.001567865596690865,
+   "name": "USD/CHF",
+   "rate_differential": -0.034999999999999996,
+   "spot": 0.88
+  }
+ ],
+ "commodities": {
+  "gold": {
+   "annualized_roll": -0.04208860993296937,
+   "futures_1y": 2505.45094764147,
+   "futures_2y": 2615.535187932309,
+   "implied_convenience_market": 0.007178005479744801,
+   "roll": -0.042088609932969416,
+   "structure": "contango"
+  },
+  "gold_hedge_contracts": -0.3991297458612628,
+  "oil": {
+   "annualized_roll": 0.025315120524428858,
+   "futures_1y": 76.07417313820994,
+   "futures_2y": 74.19589511105569,
+   "implied_convenience_market": 0.08097548640326067,
+   "roll": 0.025315120524428796,
+   "structure": "backwardation"
+  }
+ },
+ "eur_basis": {
+  "cip_forward": 1.101397675108055,
+  "hedged_return": -0.0022771384203159606,
+  "implied_basis_bp": 21.793115709385305,
+  "market_forward": 1.099
+ },
+ "triangle": {
+  "action": "buy EUR via USD, sell EUR/JPY",
+  "edge_bp": 9.216589861751334,
+  "implied_cross": 162.75,
+  "market_cross": 162.9,
+  "profit_per_unit": 0.0007216589861751334,
+  "profitable": true
+ }
+}

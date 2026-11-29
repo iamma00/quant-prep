@@ -10,9 +10,11 @@ pub const DEFAULT_MANIFEST_URL: &str =
 
 pub const THEMES: [&str; 4] = ["system", "light", "dark", "sepia"];
 pub const DENSITIES: [&str; 2] = ["comfortable", "compact"];
-pub const VIEWS: [&str; 10] = [
+pub const CURRICULUM_GOALS: [&str; 3] = ["build", "interview", "depth"];
+pub const VIEWS: [&str; 11] = [
     "home",
     "read",
+    "curriculum",
     "levels",
     "tracks",
     "comp",
@@ -34,12 +36,14 @@ pub struct Settings {
     pub default_view: String,
     pub manifest_url: String,
     pub auto_check: bool,
+    pub curriculum_goal: String,
+    pub curriculum_hide_completed: bool,
 }
 
 impl Default for Settings {
     fn default() -> Self {
         Self {
-            schema_version: 1,
+            schema_version: 2,
             theme: "system".into(),
             font_scale: 1.0,
             density: "comfortable".into(),
@@ -47,6 +51,8 @@ impl Default for Settings {
             default_view: "home".into(),
             manifest_url: DEFAULT_MANIFEST_URL.into(),
             auto_check: true,
+            curriculum_goal: "build".into(),
+            curriculum_hide_completed: false,
         }
     }
 }
@@ -70,7 +76,7 @@ impl Settings {
 
     /// Clamp and normalise every field. Never trust a settings file or IPC payload.
     pub fn sanitize(&mut self) {
-        self.schema_version = 1;
+        self.schema_version = 2;
         if !THEMES.contains(&self.theme.as_str()) {
             self.theme = "system".into();
         }
@@ -84,6 +90,9 @@ impl Settings {
         }
         if !VIEWS.contains(&self.default_view.as_str()) {
             self.default_view = "home".into();
+        }
+        if !CURRICULUM_GOALS.contains(&self.curriculum_goal.as_str()) {
+            self.curriculum_goal = "build".into();
         }
         if self.manifest_url.trim().is_empty() {
             self.manifest_url = DEFAULT_MANIFEST_URL.into();
@@ -135,8 +144,32 @@ mod tests {
     fn defaults_are_valid() {
         let mut settings = Settings::default();
         settings.sanitize();
+        assert_eq!(settings.schema_version, 2);
         assert_eq!(settings.theme, "system");
+        assert_eq!(settings.curriculum_goal, "build");
         assert!(validate_https_url(&settings.manifest_url).is_ok());
+    }
+
+    #[test]
+    fn v1_settings_migrate_in_place() {
+        let raw = r#"{
+            "schema_version": 1,
+            "theme": "dark",
+            "font_scale": 1.1,
+            "density": "compact",
+            "reduce_motion": true,
+            "default_view": "curriculum",
+            "manifest_url": "https://example.com/manifest.json",
+            "auto_check": false
+        }"#;
+        let mut settings: Settings = serde_json::from_str(raw).expect("v1 settings should parse");
+        settings.sanitize();
+        assert_eq!(settings.schema_version, 2);
+        assert_eq!(settings.theme, "dark");
+        assert_eq!(settings.density, "compact");
+        assert_eq!(settings.default_view, "curriculum");
+        assert_eq!(settings.curriculum_goal, "build");
+        assert!(!settings.curriculum_hide_completed);
     }
 
     #[test]
@@ -147,6 +180,7 @@ mod tests {
             density: "tiny".into(),
             default_view: "nowhere".into(),
             manifest_url: "".into(),
+            curriculum_goal: "memorise".into(),
             ..Default::default()
         };
         settings.sanitize();
@@ -154,6 +188,7 @@ mod tests {
         assert_eq!(settings.font_scale, 1.4);
         assert_eq!(settings.density, "comfortable");
         assert_eq!(settings.default_view, "home");
+        assert_eq!(settings.curriculum_goal, "build");
         assert_eq!(settings.manifest_url, DEFAULT_MANIFEST_URL);
     }
 

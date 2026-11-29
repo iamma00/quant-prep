@@ -25,10 +25,19 @@ const STORE = {
   checklists: "qos.checklists.v1",
   last: "qos.last.v1",
   parts: "qos.parts.v1",
+  curriculum: "qos.curriculum.v1",
+};
+
+const CURRICULUM_GOALS = ["build", "interview", "depth"];
+
+const CURRICULUM_FOCUS = {
+  build: ["m01-discrete-math", "m10-protocols", "m11-execution", "m12-research-computing", "m13-core-developer", "m14-rust-cpp"],
+  interview: ["m01-discrete-math", "m02-stochastic-calculus", "m10-protocols", "m11-execution", "m14-rust-cpp", "m16-communication"],
+  depth: ["m02-stochastic-calculus", "m03-fixed-income", "m06-derivatives", "m07-ml", "m15-paper-reading"],
 };
 
 const DEFAULT_SETTINGS = {
-  schema_version: 1,
+  schema_version: 2,
   theme: "system",
   font_scale: 1,
   density: "comfortable",
@@ -36,12 +45,14 @@ const DEFAULT_SETTINGS = {
   default_view: "home",
   manifest_url: DEFAULT_MANIFEST,
   auto_check: true,
+  curriculum_goal: "build",
+  curriculum_hide_completed: false,
 };
 
 const THEMES = ["system", "light", "dark", "sepia"];
 const DENSITIES = ["comfortable", "compact"];
 const VIEWS = [
-  "home", "read", "levels", "tracks", "comp", "org",
+  "home", "read", "curriculum", "levels", "tracks", "comp", "org",
   "checklists", "glossary", "settings", "about",
 ];
 
@@ -298,9 +309,22 @@ function writeLocal(key, value) {
   }
 }
 
+function migrateSettings(input) {
+  const value = { ...(input && typeof input === "object" ? input : {}) };
+  const version = Number(value.schema_version) || 1;
+  if (version < 2) {
+    // v2 introduced curriculum preferences. Preserve every v1 field and fill
+    // the new ones with defaults so old local storage upgrades in place.
+    value.curriculum_goal = CURRICULUM_GOALS.includes(value.curriculum_goal) ? value.curriculum_goal : "build";
+    value.curriculum_hide_completed = Boolean(value.curriculum_hide_completed);
+  }
+  value.schema_version = 2;
+  return value;
+}
+
 function sanitizeSettings(input) {
-  const value = { ...DEFAULT_SETTINGS, ...(input && typeof input === "object" ? input : {}) };
-  value.schema_version = 1;
+  const value = { ...DEFAULT_SETTINGS, ...migrateSettings(input) };
+  value.schema_version = 2;
   if (!THEMES.includes(value.theme)) value.theme = "system";
   const scale = Number(value.font_scale);
   value.font_scale = Number.isFinite(scale) ? clamp(Math.round(scale * 100) / 100, 0.85, 1.4) : 1;
@@ -308,6 +332,8 @@ function sanitizeSettings(input) {
   value.reduce_motion = Boolean(value.reduce_motion);
   if (!VIEWS.includes(value.default_view)) value.default_view = "home";
   value.auto_check = Boolean(value.auto_check);
+  if (!CURRICULUM_GOALS.includes(value.curriculum_goal)) value.curriculum_goal = "build";
+  value.curriculum_hide_completed = Boolean(value.curriculum_hide_completed);
   if (typeof value.manifest_url !== "string" || !value.manifest_url.trim()) {
     value.manifest_url = DEFAULT_MANIFEST;
   }
@@ -382,6 +408,16 @@ function listen(event, handler) {
 /* State                                                                      */
 /* -------------------------------------------------------------------------- */
 
+function normalizeCurriculumProgress(value) {
+  const source = value && typeof value === "object" ? value : {};
+  const clean = (list) => [...new Set((Array.isArray(list) ? list : []).filter((item) => typeof item === "string" && item))];
+  return { modules: clean(source.modules), projects: clean(source.projects) };
+}
+
+function loadCurriculumProgress() {
+  return normalizeCurriculumProgress(loadJson(STORE.curriculum, {}));
+}
+
 const state = {
   mode: isTauri ? "tauri" : "browser",
   seed: null,
@@ -390,6 +426,7 @@ const state = {
   checklists: loadJson(STORE.checklists, {}),
   lastChapter: readLocal(STORE.last),
   openParts: new Set(loadJson(STORE.parts, [])),
+  curriculum: loadCurriculumProgress(),
   update: null,
   updateBusy: false,
   searchIndex: [],
@@ -648,12 +685,97 @@ function bandBadge(band) {
 }
 
 /* -------------------------------------------------------------------------- */
+/* Curriculum access                                                          */
+/* -------------------------------------------------------------------------- */
+
+function curriculumBundle() {
+  return state.seed?.curriculum || null;
+}
+
+function curriculumModules() {
+  return curriculumBundle()?.modules || [];
+}
+
+function curriculumProjects() {
+  return curriculumBundle()?.projects || [];
+}
+
+function findCurriculumModule(id) {
+  return curriculumModules().find((module) => module.id === id) || null;
+}
+
+function findCurriculumProject(id) {
+  return curriculumProjects().find((project) => project.id === id) || null;
+}
+
+function findDeepDive(slug) {
+  return (curriculumBundle()?.deep_dives || []).find((dive) => dive.slug === slug) || null;
+}
+
+function curriculumDone(kind, id) {
+  return (state.curriculum[kind] || []).includes(id);
+}
+
+function saveCurriculumProgress() {
+  saveJson(STORE.curriculum, normalizeCurriculumProgress(state.curriculum));
+}
+
+function toggleCurriculumProgress(kind, id) {
+  if (!["modules", "projects"].includes(kind) || !id) return;
+  const set = new Set(state.curriculum[kind] || []);
+  if (set.has(id)) set.delete(id);
+  else set.add(id);
+  state.curriculum = { ...state.curriculum, [kind]: [...set] };
+  saveCurriculumProgress();
+  const label = kind === "modules" ? "Module" : "Project";
+  toast({
+    kind: "ok",
+    title: set.has(id) ? `${label} marked complete` : `${label} reopened`,
+    timeout: 1800,
+  });
+  if (state.route.name === "curriculum") renderRoute();
+}
+
+function curriculumProgressSummary() {
+  const modules = curriculumModules();
+  const projects = curriculumProjects();
+  const gate = curriculumBundle()?.gate;
+  const modulesDone = modules.filter((module) => curriculumDone("modules", module.id)).length;
+  const projectsDone = projects.filter((project) => curriculumDone("projects", project.id)).length;
+  const gateDone = gate && curriculumDone("modules", gate.id) ? 1 : 0;
+  const total = modules.length + projects.length + (gate ? 1 : 0);
+  const done = modulesDone + projectsDone + gateDone;
+  return { modulesDone, projectsDone, gateDone, total, done, pct: total ? Math.round((done / total) * 100) : 0 };
+}
+
+function curriculumGoalLabel(goal) {
+  switch (goal) {
+    case "interview": return "Interview preparation";
+    case "depth": return "Depth over speed";
+    default: return "Build the systems";
+  }
+}
+
+function curriculumGoalNote(goal) {
+  switch (goal) {
+    case "interview": return "Prioritise the modules you will be asked to explain aloud: data structures, protocols, execution, systems and communication.";
+    case "depth": return "Spend the extra time on stochastic calculus, curves, derivatives, validation and paper reading.";
+    default: return "Prioritise the modules that get a working system into production: algorithms, protocols, execution, data, OS and Rust/C++.";
+  }
+}
+
+function curriculumFocusModules(goal) {
+  return (CURRICULUM_FOCUS[goal] || CURRICULUM_FOCUS.build).map(findCurriculumModule).filter(Boolean);
+}
+
+/* -------------------------------------------------------------------------- */
 /* Shell                                                                      */
 /* -------------------------------------------------------------------------- */
 
 const NAV_ITEMS = [
   { key: "home", label: "Home", href: "#/home", icon: "home" },
   { key: "read", label: "Read the manual", href: "#/read", icon: "book" },
+  { key: "curriculum", label: "Systems curriculum", href: "#/curriculum", icon: "spark", badge: "17" },
   { key: "levels", label: "Levels & bands", href: "#/levels", icon: "layers", badge: "10" },
   { key: "tracks", label: "Career tracks", href: "#/tracks", icon: "route", badge: "9" },
   { key: "comp", label: "Compensation", href: "#/comp", icon: "scale" },
@@ -822,6 +944,7 @@ function parseRoute() {
   let name = segments[0] || state.settings.default_view || "home";
   if (!VIEWS.includes(name)) name = "home";
   let param = segments[1] || null;
+  const sub = segments[2] || null;
   if (name === "read" && !param) {
     param = state.lastChapter || flatChapters()[0]?.id || null;
   }
@@ -830,7 +953,7 @@ function parseRoute() {
     const match = param.match(/l?(\d)/i);
     param = match ? `L${match[1]}` : null;
   }
-  return { name, param, query, anchor: query.get("h") || "" };
+  return { name, param, sub, query, anchor: query.get("h") || "" };
 }
 
 function navigate(hash, { replace = false } = {}) {
@@ -891,6 +1014,7 @@ function renderRoute() {
   try {
     switch (route.name) {
       case "read": view = viewRead(route, controller.signal); break;
+      case "curriculum": view = viewCurriculum(route); break;
       case "levels": view = viewLevels(route); break;
       case "tracks": view = viewTracks(route); break;
       case "comp": view = viewComp(route); break;
@@ -1019,6 +1143,26 @@ function viewHome() {
       <span class="band-tile-owns">${h(truncate(level.owns, 42))}</span>
     </a>`).join("");
 
+  const curriculum = seed.curriculum;
+  const curriculumProgress = curriculumProgressSummary();
+  const curriculumCard = curriculum ? `
+    <section class="mt-4">
+      <a class="card card-hover card-link curriculum-home-card" href="#/curriculum">
+        <div>
+          <div class="card-kicker">Companion curriculum</div>
+          <h2>${h(curriculum.title)}</h2>
+          <p>${h(curriculum.subtitle)}. ${curriculum.counts?.topics || 0} topics, ${curriculum.counts?.invariants || 0} invariants and ${curriculum.counts?.projects || 0} projects, each with runnable code and a runbook.</p>
+          <div class="module-meta mt-2">
+            <span>${curriculum.counts?.modules || 0} modules</span>
+            <span>${curriculum.counts?.topics || 0} topics</span>
+            <span>${curriculum.counts?.projects || 0} projects</span>
+            <span>${curriculumProgress.pct}% complete</span>
+          </div>
+        </div>
+        <span class="btn btn-soft">Open the curriculum ${icon("arrowRight")}</span>
+      </a>
+    </section>` : "";
+
   const html = `
     <div class="page page-wide">
       ${updateBanner()}
@@ -1030,8 +1174,8 @@ function viewHome() {
           <a class="btn btn-primary btn-lg" href="#/read/${h(startChapter?.id || "")}">
             ${continueChapter ? "Continue reading" : "Start reading"} ${icon("arrowRight")}
           </a>
+          <a class="btn btn-ghost btn-lg" href="#/curriculum">Systems curriculum</a>
           <a class="btn btn-ghost btn-lg" href="#/levels">Find your band</a>
-          <a class="btn btn-ghost btn-lg" href="#/comp">Compensation model</a>
         </div>
         <div class="hero-meta">
           <span><strong>${stats.chapters || 0}</strong> chapters</span>
@@ -1045,6 +1189,8 @@ function viewHome() {
       <section class="mt-4">
         <div class="grid grid-4">${facts}</div>
       </section>
+
+      ${curriculumCard}
 
       ${continueChapter ? `
         <section class="mt-4">
@@ -1136,6 +1282,453 @@ function viewHome() {
 }
 
 /* -------------------------------------------------------------------------- */
+/* -------------------------------------------------------------------------- */
+/* Curriculum                                                                 */
+/* -------------------------------------------------------------------------- */
+
+function curriculumModuleCard(module) {
+  const project = findCurriculumProject(module.project);
+  const done = curriculumDone("modules", module.id);
+  return `
+    <a class="card card-hover card-link module-card${done ? " is-done" : ""}" href="${h(module.href)}">
+      <div class="module-card-top">
+        <span class="module-num">M${String(module.number).padStart(2, "0")}</span>
+        <span class="module-stage">${h(module.stage_title)}</span>
+        ${done ? `<span class="done-tick" title="Complete">${icon("checkCircle")}</span>` : ""}
+      </div>
+      <h3>${h(module.title)}</h3>
+      <p>${h(truncate(module.why, 155))}</p>
+      <div class="module-meta">
+        <span>${module.topic_count} topics</span>
+        <span>${module.invariant_count} invariants</span>
+        ${project ? `<span>${h(project.id)}</span>` : ""}
+      </div>
+    </a>`;
+}
+
+function curriculumProjectCard(project) {
+  const done = curriculumDone("projects", project.id);
+  return `
+    <a class="card card-hover card-link module-card${done ? " is-done" : ""}" href="#/curriculum/project/${h(project.id)}">
+      <div class="module-card-top">
+        <span class="module-num">${h(project.id)}</span>
+        <span class="module-stage">${h(project.status)}</span>
+        ${done ? `<span class="done-tick" title="Complete">${icon("checkCircle")}</span>` : ""}
+      </div>
+      <h3>${h(project.title)}</h3>
+      <p>${h(truncate(project.summary, 165))}</p>
+      <div class="module-meta">
+        <span>${h(project.stack.join(" · "))}</span>
+        <span>${project.definition_of_done.length} checks</span>
+      </div>
+    </a>`;
+}
+
+function curriculumMissing(kind, id) {
+  return {
+    title: "Curriculum",
+    html: `
+      <div class="page">
+        <div class="card error-card">
+          <div class="card-kicker">Not found</div>
+          <h1 class="read-title" style="font-size:1.7rem">No ${h(kind)} matches “${h(id || "")}”</h1>
+          <p class="muted">The curriculum bundle is intact. The link may be from an older content edition.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#/curriculum">Open the curriculum</a>
+          </div>
+        </div>
+      </div>`,
+  };
+}
+
+function viewCurriculum(route) {
+  if (!curriculumBundle()) throw new Error("This content edition has no curriculum bundle.");
+  if (route.param === "project") return viewCurriculumProject(route.sub);
+  if (route.param === "gate") return viewCurriculumGate();
+  if (route.param === "deep-dive") return viewCurriculumDeepDive(route.sub);
+  if (route.param) return viewCurriculumModule(route.param);
+  return viewCurriculumIndex();
+}
+
+function viewCurriculumIndex() {
+  const curriculum = curriculumBundle();
+  const counts = curriculum.counts || {};
+  const modules = curriculumModules();
+  const projects = curriculumProjects();
+  const progress = curriculumProgressSummary();
+  const hideCompleted = state.settings.curriculum_hide_completed;
+  const stages = [...(curriculum.stages || [])].sort((a, b) => a.order - b.order);
+
+  const stageSections = stages.map((stage) => {
+    const list = modules
+      .filter((module) => module.stage === stage.id)
+      .filter((module) => !hideCompleted || !curriculumDone("modules", module.id));
+    if (!list.length) return "";
+    return `
+      <section class="mt-4">
+        <div class="section-head">
+          <div>
+            <h2>${h(stage.title)}</h2>
+            <p>${h(stage.note || "")}</p>
+          </div>
+          <span class="muted small">${list.length} module${list.length === 1 ? "" : "s"}</span>
+        </div>
+        <div class="curriculum-grid">${list.map(curriculumModuleCard).join("")}</div>
+      </section>`;
+  }).join("");
+
+  const visibleProjects = projects.filter((project) => !hideCompleted || !curriculumDone("projects", project.id));
+  const phases = (curriculum.phases || []).map((phase) => `
+    <div class="card">
+      <div class="card-kicker">${h(phase.phase)} · ${h(phase.weeks)}</div>
+      <h3>${h(phase.outcome)}</h3>
+      <p class="mt-1">${(phase.modules || []).map((id) => {
+        const module = findCurriculumModule(id);
+        return module ? `<a class="chip" href="${h(module.href)}">${h(`M${String(module.number).padStart(2, "0")}`)}</a>` : `<span class="chip">${h(id)}</span>`;
+      }).join("")}</p>
+      <span class="pill-inline mt-2">${h(phase.project)}</span>
+    </div>`).join("");
+
+  const priorities = (curriculum.priorities || []).map((item) => `
+    <li>
+      <strong>${item.rank}. ${h(item.title)}</strong>
+      <span class="pill-inline">${h(item.status)}</span>
+      <span class="addition-note">${h(item.detail)}</span>
+    </li>`).join("");
+
+  const additions = (curriculum.highest_value || []).map((item) => `
+    <li>
+      <strong>${h(item.topic)}</strong>
+      <span class="addition-note">${h(item.where)} · ${h(item.status)}</span>
+    </li>`).join("");
+
+  const principles = (curriculum.principles || []).map((principle) => `<li>${h(principle)}</li>`).join("");
+
+  const html = `
+    <div class="page page-wide">
+      ${pageHead({
+        eyebrow: "Quant systems curriculum",
+        title: curriculum.title,
+        lede: h(curriculum.subtitle),
+        actions: `
+          <a class="btn btn-primary" href="${h(modules[0]?.href || "#/curriculum")}">Start with M01 ${icon("arrowRight")}</a>
+          <a class="btn btn-ghost" href="#/curriculum/gate">Validation gate</a>
+          <a class="btn btn-ghost" href="#/curriculum/project/P01">First project</a>`,
+      })}
+
+      <section class="grid grid-4 mt-3">
+        <div class="card fact-card"><div class="fact-label">Modules</div><div class="fact-value">${counts.modules || modules.length}</div><div class="fact-note">Across ${stages.length} stages</div></div>
+        <div class="card fact-card"><div class="fact-label">Topics</div><div class="fact-value">${counts.topics || 0}</div><div class="fact-note">${counts.invariants || 0} invariants</div></div>
+        <div class="card fact-card"><div class="fact-label">Projects</div><div class="fact-value">${counts.projects || projects.length}</div><div class="fact-note">Code, tests and runbooks</div></div>
+        <div class="card fact-card"><div class="fact-label">Progress</div><div class="fact-value">${progress.pct}%</div><div class="fact-note">${progress.done} of ${progress.total} checkpoints</div></div>
+      </section>
+
+      <section class="card card-lg mt-4">
+        <div class="curriculum-progress-head">
+          <div>
+            <div class="card-kicker">Your path</div>
+            <h2>${h(curriculumGoalLabel(state.settings.curriculum_goal))}</h2>
+            <p class="muted">${progress.modulesDone} of ${modules.length} modules, ${progress.projectsDone} of ${projects.length} projects${progress.gateDone ? ", validation gate passed" : ""}. Progress is local to this device.</p>
+          </div>
+          <div class="button-row">
+            <a class="btn btn-ghost btn-sm" href="#/settings">Change goal</a>
+            <button class="btn btn-ghost btn-sm" type="button" data-action="reset-curriculum">${icon("rotate")} Reset progress</button>
+          </div>
+        </div>
+        <div class="progress mt-2"><div class="progress-bar" style="width:${progress.pct}%"></div></div>
+      </section>
+
+      <section class="card mt-3 curriculum-focus">
+        <div class="card-kicker">Focus · ${h(curriculumGoalLabel(state.settings.curriculum_goal))}</div>
+        <p>${h(curriculumGoalNote(state.settings.curriculum_goal))}</p>
+        <div class="chip-row mt-2">
+          ${curriculumFocusModules(state.settings.curriculum_goal).map((module) => `<a class="chip" href="${h(module.href)}">M${String(module.number).padStart(2, "0")} · ${h(module.title)}</a>`).join("")}
+        </div>
+      </section>
+
+      ${stageSections}
+
+      <section class="mt-4">
+        <div class="section-head">
+          <div>
+            <h2>Projects</h2>
+            <p>Every project has a README, a runbook and a definition of done. Run it before you claim the module.</p>
+          </div>
+          <a class="link-arrow" href="#/curriculum/project/P01">Start with P01 ${icon("arrowRight")}</a>
+        </div>
+        <div class="curriculum-grid">${visibleProjects.map(curriculumProjectCard).join("")}</div>
+      </section>
+
+      <section class="mt-4">
+        <div class="section-head">
+          <div>
+            <h2>A 36-week route</h2>
+            <p>Six phases. The order matters: validation before ML, identity before model.</p>
+          </div>
+        </div>
+        <div class="grid grid-2">${phases}</div>
+      </section>
+
+      <section class="mt-4">
+        <div class="grid grid-2">
+          <div class="card card-lg">
+            <div class="card-kicker">Build order</div>
+            <h2>What is being built, in order</h2>
+            <ul class="curriculum-list">${priorities}</ul>
+          </div>
+          <div class="card card-lg">
+            <div class="card-kicker">Highest-value additions</div>
+            <h2>The twenty that change the work</h2>
+            <ol class="curriculum-additions">${additions}</ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="card card-lg mt-4">
+        <div class="card-kicker">Principles</div>
+        <h2>Rules the curriculum refuses to break</h2>
+        <ul class="plain-list curriculum-principles">${principles}</ul>
+      </section>
+
+      <footer class="page-foot">
+        <span>Curriculum v${h(curriculum.version)} · ${counts.topics || 0} topics · ${counts.invariants || 0} invariants</span>
+        <span>Runs offline · progress stored locally</span>
+      </footer>
+    </div>`;
+
+  return { html, title: "Curriculum" };
+}
+
+function viewCurriculumModule(id) {
+  const module = findCurriculumModule(id);
+  if (!module) return curriculumMissing("module", id);
+  const moduleList = curriculumModules();
+  const index = moduleList.findIndex((item) => item.id === module.id);
+  const previous = index > 0 ? moduleList[index - 1] : null;
+  const next = index >= 0 && index < moduleList.length - 1 ? moduleList[index + 1] : null;
+  const done = curriculumDone("modules", module.id);
+  const project = findCurriculumProject(module.project);
+  const deepDive = (curriculumBundle()?.deep_dives || []).find((dive) => dive.path === module.deep_dive);
+  const prerequisites = (module.prerequisites || []).map(findCurriculumModule).filter(Boolean);
+
+  const topics = (module.topics || []).map((group) => `
+    <div class="topic-group" id="${h(slugify(group.group))}">
+      <h3>${h(group.group)}</h3>
+      <ul class="topic-list">${(group.items || []).map((item) => `<li>${h(item)}</li>`).join("")}</ul>
+    </div>`).join("");
+
+  const invariants = (module.invariants || []).map((item) => `<li>${h(item)}</li>`).join("");
+
+  const html = `
+    <div class="page page-wide">
+      ${pageHead({
+        eyebrow: `Module M${String(module.number).padStart(2, "0")} · ${module.stage_title}`,
+        title: module.title,
+        lede: h(module.why),
+        actions: `
+          <button class="btn ${done ? "btn-soft" : "btn-primary"}" type="button" data-action="toggle-curriculum" data-kind="modules" data-id="${h(module.id)}">
+            ${icon(done ? "checkCircle" : "check")} ${done ? "Completed" : "Mark complete"}
+          </button>
+          ${project ? `<a class="btn btn-ghost" href="#/curriculum/project/${h(project.id)}">${h(project.id)} · ${h(project.title)}</a>` : ""}`,
+      })}
+
+      <div class="module-meta module-meta-lg">
+        <span>${module.topic_count} topics</span>
+        <span>${module.invariant_count} invariants</span>
+        <span>${h(module.stage_title)}</span>
+        ${module.project ? `<span>Project ${h(module.project)}</span>` : ""}
+      </div>
+
+      <div class="grid grid-2 mt-3">
+        <section class="card">
+          <div class="card-kicker">Build</div>
+          <p>${h(module.build)}</p>
+        </section>
+        <section class="card">
+          <div class="card-kicker">Why it matters in a trading firm</div>
+          <p>${h(module.finance)}</p>
+        </section>
+      </div>
+
+      ${prerequisites.length ? `
+        <section class="card mt-3">
+          <div class="card-kicker">Prerequisites</div>
+          <div class="chip-row mt-2">${prerequisites.map((item) => `<a class="chip" href="${h(item.href)}">M${String(item.number).padStart(2, "0")} · ${h(item.title)}</a>`).join("")}</div>
+        </section>` : ""}
+
+      <section class="card card-lg mt-3">
+        <div class="card-kicker">Topics</div>
+        <h2>What this module covers</h2>
+        <div class="topic-groups">${topics}</div>
+      </section>
+
+      <section class="card card-lg mt-3">
+        <div class="card-kicker">Invariants</div>
+        <h2>What must stay true</h2>
+        <ol class="curriculum-additions">${invariants}</ol>
+      </section>
+
+      ${project || deepDive ? `
+        <div class="grid grid-2 mt-3">
+          ${project ? `
+            <a class="card card-hover card-link" href="#/curriculum/project/${h(project.id)}">
+              <div class="card-kicker">Project</div>
+              <h3>${h(project.id)} · ${h(project.title)}</h3>
+              <p>${h(truncate(project.summary, 190))}</p>
+              <span class="link-arrow mt-2">Read the brief and runbook ${icon("arrowRight")}</span>
+            </a>` : ""}
+          ${deepDive ? `
+            <a class="card card-hover card-link" href="#/curriculum/deep-dive/${h(deepDive.slug)}">
+              <div class="card-kicker">Deep dive</div>
+              <h3>${h(deepDive.title)}</h3>
+              <p>Patterns, failure modes, tests and trading uses for this module.</p>
+              <span class="link-arrow mt-2">Open the deep dive ${icon("arrowRight")}</span>
+            </a>` : ""}
+        </div>` : ""}
+
+      <nav class="reader-nav mt-4" aria-label="Module navigation">
+        ${previous ? `<a href="${h(previous.href)}"><span class="rn-label">Previous</span><span class="rn-title">M${String(previous.number).padStart(2, "0")} · ${h(previous.title)}</span></a>` : `<span></span>`}
+        ${next ? `<a class="next" href="${h(next.href)}"><span class="rn-label">Next</span><span class="rn-title">M${String(next.number).padStart(2, "0")} · ${h(next.title)}</span></a>` : `<span></span>`}
+      </nav>
+    </div>`;
+
+  return { html, title: `M${String(module.number).padStart(2, "0")} · ${module.title}` };
+}
+
+function viewCurriculumProject(id) {
+  const project = findCurriculumProject(id);
+  if (!project) return curriculumMissing("project", id);
+  const doc = state.route.query.get("doc") === "runbook" ? "runbook" : "readme";
+  const markdown = project[doc] || "";
+  const done = curriculumDone("projects", project.id);
+  const modules = (project.modules || []).map(findCurriculumModule).filter(Boolean);
+  const gate = curriculumBundle()?.gate;
+  const includesGate = Boolean(gate && (project.modules || []).includes(gate.id));
+  const githubPath = `${REPO_URL}/tree/main/${project.path}`;
+
+  const html = `
+    <div class="page page-wide">
+      ${pageHead({
+        eyebrow: `Project ${project.id} · ${project.status}`,
+        title: project.title,
+        lede: h(project.summary),
+        actions: `
+          <button class="btn ${done ? "btn-soft" : "btn-primary"}" type="button" data-action="toggle-curriculum" data-kind="projects" data-id="${h(project.id)}">
+            ${icon(done ? "checkCircle" : "check")} ${done ? "Completed" : "Mark complete"}
+          </button>
+          <a class="btn btn-ghost" href="${h(githubPath)}" data-external="1">${icon("github")} Source</a>`,
+      })}
+
+      <div class="module-meta module-meta-lg">
+        <span>${h(project.stack.join(" · "))}</span>
+        <span>${project.definition_of_done.length} acceptance checks</span>
+        <span>${modules.length + (includesGate ? 1 : 0)} modules</span>
+      </div>
+
+      <div class="grid grid-2 mt-3">
+        <section class="card">
+          <div class="card-kicker">Definition of done</div>
+          <ul class="plain-list">${project.definition_of_done.map((item) => `<li>${h(item)}</li>`).join("")}</ul>
+        </section>
+        <section class="card">
+          <div class="card-kicker">Modules</div>
+          <div class="chip-row mt-2">
+            ${includesGate && gate ? `<a class="chip" href="#/curriculum/gate">${h(gate.title)}</a>` : ""}
+            ${modules.map((module) => `<a class="chip" href="${h(module.href)}">M${String(module.number).padStart(2, "0")} · ${h(module.title)}</a>`).join("") || (includesGate ? "" : '<span class="muted small">No module links.</span>')}
+          </div>
+          <div class="callout teal mt-3">
+            <span class="callout-icon">${icon("info")}</span>
+            <div><strong>Read the runbook before the code.</strong> It fixes setup, test, benchmark, profile, clean, reproduce, analyze, present and post-mortem.</div>
+          </div>
+        </section>
+      </div>
+
+      <div class="doc-tabs mt-4">
+        <a class="chip${doc === "readme" ? " active" : ""}" href="#/curriculum/project/${h(project.id)}?doc=readme">README</a>
+        <a class="chip${doc === "runbook" ? " active" : ""}" href="#/curriculum/project/${h(project.id)}?doc=runbook">RUNBOOK</a>
+      </div>
+
+      <article class="article card card-lg mt-2">${markdown ? renderMarkdown(markdown, state.seed.diagrams || {}) : '<p class="muted">This edition does not embed the project document.</p>'}</article>
+
+      <div class="mt-3">
+        <a class="link-arrow" href="#/curriculum">${icon("arrowLeft")} Back to the curriculum</a>
+      </div>
+    </div>`;
+
+  return { html, title: `${project.id} · ${project.title}` };
+}
+
+function viewCurriculumGate() {
+  const gate = curriculumBundle()?.gate;
+  if (!gate) return curriculumMissing("gate", "validation");
+  const project = findCurriculumProject(gate.project);
+  const done = curriculumDone("modules", gate.id);
+  const topics = (gate.topics || []).map((group) => `
+    <div class="topic-group" id="${h(slugify(group.group))}">
+      <h3>${h(group.group)}</h3>
+      <ul class="topic-list">${(group.items || []).map((item) => `<li>${h(item)}</li>`).join("")}</ul>
+    </div>`).join("");
+  const invariants = (gate.invariants || []).map((item) => `<li>${h(item)}</li>`).join("");
+
+  const html = `
+    <div class="page page-wide">
+      ${pageHead({
+        eyebrow: `Validation gate · ${gate.stage_title || gate.stage}`,
+        title: gate.title,
+        lede: h(gate.why),
+        actions: `
+          <button class="btn ${done ? "btn-soft" : "btn-primary"}" type="button" data-action="toggle-curriculum" data-kind="modules" data-id="${h(gate.id)}">
+            ${icon(done ? "checkCircle" : "check")} ${done ? "Gate passed" : "Mark gate passed"}
+          </button>
+          ${project ? `<a class="btn btn-ghost" href="#/curriculum/project/${h(project.id)}">${h(project.id)} · ${h(project.title)}</a>` : ""}`,
+      })}
+
+      <div class="grid grid-2 mt-3">
+        <section class="card"><div class="card-kicker">Build</div><p>${h(gate.build)}</p></section>
+        <section class="card"><div class="card-kicker">Why it matters</div><p>${h(gate.finance)}</p></section>
+      </div>
+
+      <section class="card card-lg mt-3">
+        <div class="card-kicker">Topics</div>
+        <h2>What must be answered</h2>
+        <div class="topic-groups">${topics}</div>
+      </section>
+
+      <section class="card card-lg mt-3">
+        <div class="card-kicker">Invariants</div>
+        <h2>Non-negotiables</h2>
+        <ol class="curriculum-additions">${invariants}</ol>
+      </section>
+
+      <div class="mt-3">
+        <a class="link-arrow" href="#/curriculum">${icon("arrowLeft")} Back to the curriculum</a>
+      </div>
+    </div>`;
+
+  return { html, title: gate.title };
+}
+
+function viewCurriculumDeepDive(slug) {
+  const dive = findDeepDive(slug);
+  if (!dive) return curriculumMissing("deep dive", slug);
+  const html = `
+    <div class="page page-reader">
+      <header class="read-head">
+        <div class="read-part">Curriculum deep dive</div>
+        <h1 class="read-title">${h(dive.title)}</h1>
+        <div class="read-meta">
+          <span>${wordCount(dive.markdown).toLocaleString()} words</span>
+          <span>${readingMinutes(dive.markdown)} min read</span>
+        </div>
+        <div class="read-tools">
+          <a class="btn btn-ghost" href="#/curriculum">${icon("arrowLeft")} Curriculum</a>
+        </div>
+      </header>
+      <article class="article">${renderMarkdown(dive.markdown, state.seed.diagrams || {})}</article>
+    </div>`;
+  return { html, title: dive.title };
+}
+
 /* Reader                                                                     */
 /* -------------------------------------------------------------------------- */
 
@@ -2683,6 +3276,7 @@ async function restoreBundled() {
 const VIEW_LABELS = {
   home: "Home",
   read: "Read the manual",
+  curriculum: "Systems curriculum",
   levels: "Levels & bands",
   tracks: "Career tracks",
   comp: "Compensation",
@@ -2722,6 +3316,7 @@ function viewSettings(route, signal) {
   const info = state.bootstrap || {};
   const reading = readProgressSummary();
   const checks = checklistSummary();
+  const curriculumProgress = curriculumProgressSummary();
   const source = content.source || "embedded";
   const isDesktop = isTauri;
 
@@ -2785,6 +3380,7 @@ function viewSettings(route, signal) {
           <div class="mini-stats">
             <div><strong>${reading.read}</strong><span>of ${reading.total} read</span></div>
             <div><strong>${checks.done}</strong><span>of ${checks.total} checks</span></div>
+            <div><strong>${curriculumProgress.done}</strong><span>of ${curriculumProgress.total} checkpoints</span></div>
             <div><strong>${reading.pct}%</strong><span>manual</span></div>
           </div>
           <div class="progress"><div class="progress-bar" style="width:${reading.pct}%"></div></div>
@@ -2797,9 +3393,26 @@ function viewSettings(route, signal) {
             <p class="field-hint">Used when the app opens without a saved location.</p>
           </div>
 
+          <div class="setting mt-3">
+            <label class="setting-label" for="curriculum-goal">Curriculum goal</label>
+            <select class="select" id="curriculum-goal">
+              ${CURRICULUM_GOALS.map((goal) => `<option value="${h(goal)}"${s.curriculum_goal === goal ? " selected" : ""}>${h(curriculumGoalLabel(goal))}</option>`).join("")}
+            </select>
+            <p class="field-hint">Selects a focus strip on the curriculum page. All 17 modules stay available.</p>
+          </div>
+
+          <label class="switch-row">
+            <input type="checkbox" id="curriculum-hide-completed"${s.curriculum_hide_completed ? " checked" : ""}>
+            <span>
+              <span class="switch-title">Hide completed modules</span>
+              <span class="switch-sub">Keeps the roadmap focused on what is left.</span>
+            </span>
+          </label>
+
           <div class="button-row">
             <button class="btn btn-ghost btn-sm" type="button" data-action="reset-read">${icon("rotate")} Reset read marks</button>
             <button class="btn btn-ghost btn-sm" type="button" data-action="reset-checklists">${icon("rotate")} Reset checklists</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-action="reset-curriculum">${icon("rotate")} Reset curriculum</button>
             <button class="btn btn-ghost btn-sm" type="button" data-action="export-progress">${icon("download")} Export progress</button>
           </div>
         </section>
@@ -2930,6 +3543,17 @@ function viewSettings(route, signal) {
       save();
     }, { signal });
 
+    $("#curriculum-goal", main)?.addEventListener("change", (event) => {
+      if (!CURRICULUM_GOALS.includes(event.target.value)) return;
+      state.settings.curriculum_goal = event.target.value;
+      save();
+    }, { signal });
+
+    $("#curriculum-hide-completed", main)?.addEventListener("change", (event) => {
+      state.settings.curriculum_hide_completed = event.target.checked;
+      save();
+    }, { signal });
+
     $("#auto-check", main)?.addEventListener("change", (event) => {
       state.settings.auto_check = event.target.checked;
       persistSettings({ immediate: true });
@@ -2948,14 +3572,10 @@ function viewSettings(route, signal) {
 /* Diagnostics                                                                */
 /* -------------------------------------------------------------------------- */
 
-async function buildDiagnostics() {
-  if (isTauri) {
-    try {
-      return await invoke("diagnostics");
-    } catch {
-      /* Fall through to the local report. */
-    }
-  }
+function localDiagnostics() {
+  const curriculum = curriculumBundle();
+  const progress = curriculumProgressSummary();
+  const searchBlocks = state.seed?.search || [];
   return {
     generated_at: Math.floor(Date.now() / 1000),
     app_version: APP_VERSION,
@@ -2977,7 +3597,41 @@ async function buildDiagnostics() {
       language: navigator.language,
       online: navigator.onLine,
     },
+    curriculum: curriculum
+      ? {
+          version: curriculum.version,
+          modules: curriculum.counts?.modules || 0,
+          topics: curriculum.counts?.topics || 0,
+          invariants: curriculum.counts?.invariants || 0,
+          projects: curriculum.counts?.projects || 0,
+          projects_with_docs: curriculumProjects().filter((project) => project.has_readme && project.has_runbook).length,
+          deep_dives: (curriculum.deep_dives || []).length,
+          progress: {
+            modules_done: progress.modulesDone,
+            projects_done: progress.projectsDone,
+            checkpoints: progress.total,
+          },
+        }
+      : null,
+    search: {
+      blocks: searchBlocks.length,
+      curriculum_blocks: searchBlocks.filter((block) => block.kind).length,
+      indexed: state.searchIndex.length,
+    },
   };
+}
+
+async function buildDiagnostics() {
+  const local = localDiagnostics();
+  if (isTauri) {
+    try {
+      const report = await invoke("diagnostics");
+      return { ...report, curriculum: local.curriculum, search: local.search };
+    } catch {
+      /* Fall through to the local report. */
+    }
+  }
+  return local;
 }
 
 function diagnosticsText(report) {
@@ -2996,6 +3650,9 @@ async function loadDiagnostics() {
     kvRow("Mode", isTauri ? "Installed app" : "Browser preview"),
     kvRow("Content", `v${h(content.version || "unknown")} · ${h(sourceLabel(content.source))}`),
     kvRow("Content size", h(formatBytes(content.bytes || 0))),
+    kvRow("Curriculum", `${report.curriculum?.modules || 0} modules · ${report.curriculum?.topics || 0} topics · ${report.curriculum?.invariants || 0} invariants`),
+    kvRow("Project docs", `${report.curriculum?.projects_with_docs || 0} README+RUNBOOK · ${report.curriculum?.deep_dives || 0} deep dives`),
+    kvRow("Search", `${report.search?.indexed || 0} indexed · ${report.search?.curriculum_blocks || 0} curriculum blocks`),
     kvRow("Data folder", report.data_dir ? `<code class="path">${h(report.data_dir)}</code>` : "localStorage", true),
   ].join("");
   return report;
@@ -3145,6 +3802,26 @@ function viewAbout() {
 
 const paletteState = { open: false, items: [], index: 0 };
 
+const PALETTE_TYPE_LABELS = {
+  chapter: "Chapter",
+  section: "Section",
+  module: "Module",
+  "module-group": "Topics",
+  project: "Project",
+  "project-doc": "Doc",
+  gate: "Gate",
+  "deep-dive": "Deep dive",
+  "deep-dive-section": "Section",
+  band: "Band",
+  track: "Track",
+  term: "Term",
+  chart: "Chart",
+};
+
+function paletteTypeLabel(type) {
+  return PALETTE_TYPE_LABELS[type] || type || "";
+}
+
 function buildSearchIndex() {
   if (!state.seed) return [];
   const entries = [];
@@ -3171,6 +3848,23 @@ function buildSearchIndex() {
   }
 
   for (const block of state.seed.search || []) {
+    if (block.kind) {
+      const iconName =
+        block.kind.startsWith("project") ? "folder" :
+        block.kind.startsWith("deep-dive") ? "book" :
+        block.kind === "gate" ? "shield" : "spark";
+      push({
+        type: block.kind,
+        icon: iconName,
+        id: block.id,
+        anchor: block.anchor || "",
+        title: block.title,
+        kicker: block.kicker || "Curriculum",
+        text: block.text,
+        href: block.href,
+      });
+      continue;
+    }
     if (!block.heading) continue;
     push({
       type: "section",
@@ -3275,6 +3969,7 @@ function searchResults(query) {
       { icon: "route", title: "Nine career tracks", kicker: "Reference", text: "Research, trading, technology, data, risk, legal, finance, operations, product.", href: "#/tracks" },
       { icon: "scale", title: "Compensation model", kicker: "Reference", text: "Base, bonus, PnL share and equity by band and track.", href: "#/comp" },
       { icon: "org", title: "Org charts", kicker: "Reference", text: "Current state and two scaling stages.", href: "#/org" },
+      { icon: "spark", title: "Quant systems curriculum", kicker: "Reference", text: "17 modules, 846 topics, 90 invariants and 10 projects with runnable code.", href: "#/curriculum" },
     ]) items.push(item);
     return items.slice(0, 8);
   }
@@ -3310,7 +4005,7 @@ function paletteItemsHtml(items, query) {
         <span class="palette-item-meta">${h(entry.kicker || "")}</span>
         ${entry.text ? `<span class="palette-item-snippet">${snippetFor(entry, query)}</span>` : ""}
       </span>
-      <span class="palette-type">${h(entry.type || "")}</span>
+      <span class="palette-type">${h(paletteTypeLabel(entry.type))}</span>
     </a>`).join("");
 }
 
@@ -3410,6 +4105,7 @@ function exportProgress() {
     content_version: state.seed?.content_version || "",
     read: [...state.read],
     checklists: state.checklists,
+    curriculum: normalizeCurriculumProgress(state.curriculum),
     last_chapter: state.lastChapter,
     settings: state.settings,
   };
@@ -3446,6 +4142,20 @@ async function resetAllChecklists() {
   toast({ kind: "info", title: "Checklists reset" });
 }
 
+async function resetCurriculumProgress() {
+  const ok = await confirmDialog({
+    title: "Reset curriculum progress?",
+    message: "Module and project completion marks are removed. The curriculum itself is unchanged.",
+    confirmLabel: "Reset",
+    danger: true,
+  });
+  if (!ok) return;
+  state.curriculum = { modules: [], projects: [] };
+  saveCurriculumProgress();
+  if (state.route.name === "curriculum") renderRoute();
+  toast({ kind: "info", title: "Curriculum progress reset" });
+}
+
 async function clearLocalData() {
   const ok = await confirmDialog({
     title: "Clear local data?",
@@ -3462,6 +4172,7 @@ async function clearLocalData() {
   state.settings = { ...DEFAULT_SETTINGS };
   state.read = new Set();
   state.checklists = {};
+  state.curriculum = { modules: [], projects: [] };
   state.lastChapter = "";
   applySettings();
   persistSettings({ immediate: true });
@@ -3682,6 +4393,14 @@ function bindGlobalEvents() {
         case "reset-checklists":
           event.preventDefault();
           resetAllChecklists();
+          break;
+        case "reset-curriculum":
+          event.preventDefault();
+          resetCurriculumProgress();
+          break;
+        case "toggle-curriculum":
+          event.preventDefault();
+          toggleCurriculumProgress(actionEl.dataset.kind, actionEl.dataset.id);
           break;
         case "export-progress":
           event.preventDefault();

@@ -111,12 +111,12 @@ compiled-in seed. Neither touches your settings, reading marks or checklists.
 ```json
 {
   "schema_version": 1,
-  "content_version": "1.0.0",
+  "content_version": "1.1.0",
   "app_min_version": "0.1.0",
   "bundle_url": "https://raw.githubusercontent.com/iamma00/quant-prep/main/src-tauri/resources/seed.json",
   "bundle_sha256": "<64 lowercase hex characters>",
-  "bundle_size": 494050,
-  "notes": "Initial edition: 51 sections, 8 appendices, nine tracks, ten bands.",
+  "bundle_size": 950687,
+  "notes": "Curriculum edition: 17 modules, 877 topics, 96 invariants, 10 projects and two deep dives.",
   "published_at": "2026-11-24T00:00:00Z"
 }
 ```

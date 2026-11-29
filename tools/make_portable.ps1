@@ -22,8 +22,13 @@ $staging = Join-Path ([System.IO.Path]::GetTempPath()) ("quant-org-os-portable-"
 New-Item -ItemType Directory -Path $staging -Force | Out-Null
 Copy-Item $exe (Join-Path $staging "QuantOrgOS.exe")
 # Tauri places WebView2Loader.dll next to the executable; MinGW builds may add
-# runtime DLLs. Ship every DLL beside the exe so the portable copy is complete.
-Get-ChildItem (Split-Path $exe -Parent) -Filter "*.dll" -File | ForEach-Object {
+# runtime DLLs. Ship every DLL beside the exe so the portable copy is complete,
+# except the crate's own cdylib (built for mobile/FFI, not loaded by the desktop
+# executable and ~12 MB on disk).
+$ownLib = "quant_org_os_lib.dll"
+Get-ChildItem (Split-Path $exe -Parent) -Filter "*.dll" -File | Where-Object {
+    $_.Name -ne $ownLib
+} | ForEach-Object {
     Copy-Item $_.FullName (Join-Path $staging $_.Name)
 }
 

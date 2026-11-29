@@ -81,10 +81,12 @@ unexpected version.
 1. Download the portable zip from the release.
 2. Unpack it on a machine with no development tools.
 3. Launch it with the network disconnected: content must appear.
-4. Open **Settings → Content** and confirm edition `1.0.0`, source `seed`,
+4. Open **Settings → Content** and confirm edition `1.1.0`, source `seed`,
    hash, and a writable data path.
-5. Open the Pages preview; it should load the same content read-only.
-6. On a tagged build, check **About** for the repository link and version.
+5. Open **Curriculum** and check that 17 modules, 10 projects and both deep
+   dives render offline, and that a project README and runbook open.
+6. Open the Pages preview; it should load the same content read-only.
+7. On a tagged build, check **About** for the repository link and version.
 
 ## 6. Publish a content update
 

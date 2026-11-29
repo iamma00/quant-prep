@@ -49,7 +49,9 @@ earlier parts. Do not replace it.
 5. Rebuild and verify:
 
    ```bash
+   python tools/build_curriculum.py
    python tools/build_content.py
+   python tools/verify_curriculum.py
    python tools/verify_content.py
    ```
 
@@ -65,6 +67,7 @@ earlier parts. Do not replace it.
 | Glossary terms | 67 | app glossary, workbook |
 | Checklists | 2 | app checklists |
 | Document parts/chapters | 12 / 61 | app reader, search |
+| Curriculum | 17 modules, 10 projects | app curriculum, search |
 
 The parser is intentionally conservative: it fails loudly when a heading or
 table it depends on disappears. That is better than silently shipping a bundle
@@ -91,7 +94,8 @@ Top-level keys:
 | `checklists[]` | `title`, `items[]`. |
 | `kpis` | Table used by the workbook and home stats. |
 | `diagrams` | Name → sanitised SVG string. |
-| `search[]` | Pre-computed search blocks: `chapter`, `part`, `title`, `heading`, `text`. |
+| `curriculum` | Generated bundle: `modules[]`, `gate`, `projects[]` (with embedded README/RUNBOOK), `stages[]`, `phases[]`, `priorities[]`, `highest_value[]`, `principles[]`, `deep_dives[]`, `counts`. |
+| `search[]` | Pre-computed search blocks. Reader blocks use `chapter`, `part`, `title`, `heading`, `text`; curriculum blocks use `kind`, `id`, `title`, `kicker`, `text`, `href` and an optional `anchor`. |
 | `_sha256`, `_bytes` | Hash and byte size of the bundle without these two fields. |
 
 The app validates structure again at install time: schema, version format,
@@ -102,7 +106,10 @@ prefix, and the app minimum version. A malformed bundle never reaches the UI.
 
 `build_content.py` strips Markdown syntax and splits each chapter into blocks at
 headings. Each block keeps a chapter id so a result can deep-link to
-`#/read/<id>`. The index is built in memory at boot; it is not persisted.
+`#/read/<id>`. It also appends curriculum entries for modules, topic groups,
+projects, project documents, the validation gate and deep dives; those carry an
+in-app `href` instead of a chapter id. The index is built in memory at boot; it
+is not persisted.
 
 Ranking is local and deterministic: title matches outweigh heading matches,
 heading matches outweigh body matches, and repeated terms are capped. There is
@@ -188,7 +195,9 @@ cannot silently reintroduce them.
 
 - 51 numbered sections, appendices A–H, no `<!-- CONTINUE -->` markers.
 - Balanced code fences and no table column mismatches.
-- Unique chapter ids; every search block points at a real chapter.
+- Unique chapter ids; every reader search block points at a real chapter.
+- Every curriculum search block has an in-app `href` and a known module,
+  project, gate or deep-dive id; project documents are embedded and non-empty.
 - Ten levels, nine tracks with ten ladder rows, ten comp bands, non-empty
   glossary and checklists.
 - Every `[[diagram:...]]` reference exists in `seed.json` and starts with
@@ -201,6 +210,8 @@ Run it in CI and before every release.
 ## Generated files: do not edit by hand
 
 - `src-tauri/resources/seed.json`
+- `curriculum/curriculum.json`
+- `curriculum/README.md`, `curriculum/COVERAGE.md`, `curriculum/modules/*.md`
 - `src-tauri/resources/diagrams/*.svg`
 - `quant-org-leveling-matrix.xlsx`
 - `career-map.html`, `quant-org-career-map.pdf`, `quant-org-career-map.png`

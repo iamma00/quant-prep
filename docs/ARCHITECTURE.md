@@ -41,6 +41,12 @@ checklists, chapters) and `tools/build_content.py` emits one self-contained
 `seed.json`. Diagrams are generated as theme-aware SVG and embedded as strings,
 so a bundle is a single file that can be hashed, downloaded and validated.
 
+`curriculum/curriculum_data.py` is the second structured source.
+`tools/build_curriculum.py` generates the curriculum JSON and printable pages;
+`build_content.py` embeds the bundle, project README/RUNBOOK files and deep
+dives, then adds curriculum search entries. Both generators reject CR bytes so
+the published hash is stable across platforms.
+
 The bundle is compiled into the binary with `include_str!`. First launch copies
 it to the data folder; there is no scenario in which the app needs the network
 to show content.
@@ -53,7 +59,7 @@ to show content.
 | `commands.rs` | The entire IPC surface: `bootstrap`, `get_content`, `save_settings`, `check_updates`, `install_update`, `rollback_content`, `reset_content`, `open_external`, `open_data_dir`, `diagnostics`, `save_diagnostics`. Every argument is treated as untrusted. |
 | `content.rs` | Seed install, bundle validation (schema, versions, unique IDs, size), atomic directory swaps, previous-version retention, rollback, recovery from corruption, meta bookkeeping. |
 | `update.rs` | Manifest fetch with ETag, redirect validation at every hop, host allowlist, size caps, streaming SHA-256, install and progress events. |
-| `settings.rs` | Typed preferences with clamping and URL validation. Settings are written atomically. |
+| `settings.rs` | Typed preferences with clamping, URL validation and a v1→v2 migration for curriculum fields. Settings are written atomically. |
 
 The content store keeps a validated snapshot in memory and never hands the UI a
 path it can write to. Directory layout:
@@ -75,7 +81,7 @@ toast host. It loads one stylesheet, one Markdown renderer and one app module.
 
 | File | Responsibility |
 | --- | --- |
-| `app.js` | Hash router, all ten views, state, persistence, update UX, search palette, diagnostics, boot. |
+| `app.js` | Hash router, eleven views, state, persistence, curriculum progress, update UX, search palette, diagnostics, boot. |
 | `markdown.js` | A small Markdown renderer (headings, tables, lists, task lists, code, quotes, links) plus an SVG sanitiser. Content is treated as untrusted: no raw HTML, no scripts, no event attributes, no external references. |
 | `app.css` | Design tokens (light/dark/sepia), layout, components, responsive and print rules. |
 
@@ -84,7 +90,8 @@ State is split on purpose:
 - **Rust-owned**: settings and installed content. Persisted to the data folder
   and shared across windows/launches.
 - **Browser-owned**: reading marks, checklist ticks, last position, expanded
-  parts. Persisted in `localStorage` under `qos.*.v1` keys. These are personal
+  parts, curriculum progress and UI preferences. Persisted in `localStorage`
+  under `qos.*.v1` keys; settings carry `schema_version: 2`. These are personal
   and disposable; clearing them never touches content.
 
 In a plain browser (GitHub Pages preview), the same UI loads `seed.json` via
@@ -97,7 +104,8 @@ unavailable. Nothing is conditionally compiled; the UI detects Tauri at boot.
 2. `loadContent()` invokes `bootstrap` in Tauri, or fetches the seed in a
    browser. The Rust bootstrap validates the installed bundle, falls back to
    the previous bundle, then to the embedded seed.
-3. The search index is built in memory from the seed's pre-computed blocks.
+3. The search index is built in memory from the seed's pre-computed blocks,
+   including curriculum modules, projects, the gate and deep dives.
 4. The shell renders, the route renders, and the document becomes visible.
 5. A silent update check runs after 1.4 s if `auto_check` is on and the browser
    reports online. Failures are silent; the app is already usable.
@@ -173,7 +181,7 @@ serialises concurrent installs.
   binary grows by ~500 KB, which is acceptable for the reliability it buys.
 - **One JSON bundle.** Atomic, hashable, easy to host on GitHub, no migrations
   of a database, no partial file states.
-- **No framework.** The UI is ten views of mostly static content. A framework
+- **No framework.** The UI is eleven views of mostly static content. A framework
   would add build complexity and attack surface without solving a real problem.
 - **Generated SVG instead of a diagram runtime.** No Mermaid/JS dependency, no
   layout flash, prints correctly, and each diagram is theme-aware via CSS

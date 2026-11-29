@@ -875,11 +875,17 @@ mod tests {
         dir
     }
 
+    fn seed_version() -> String {
+        validate_bundle(EMBEDDED_SEED.as_bytes(), env!("CARGO_PKG_VERSION"))
+            .expect("embedded seed must validate")
+            .version
+    }
+
     #[test]
     fn embedded_bundle_is_valid() {
         let info = validate_bundle(EMBEDDED_SEED.as_bytes(), env!("CARGO_PKG_VERSION"))
             .expect("embedded seed must validate");
-        assert_eq!(info.version, "1.0.0");
+        assert_eq!(info.version, seed_version());
         assert!(info.chapters > 50);
         assert_eq!(info.diagrams, 6);
     }
@@ -920,24 +926,25 @@ mod tests {
     #[test]
     fn first_run_installs_seed_then_rolls_back() {
         let root = temp_root("rollback");
+        let base = seed_version();
         let store = ContentStore::new(root.clone());
         let snap = store.snapshot();
-        assert_eq!(snap.version, "1.0.0");
+        assert_eq!(snap.version, base);
         assert!(store.current_file().exists());
 
-        // Install a modified bundle as a fake update.
+        // Install a modified bundle as a fake update with a guaranteed newer version.
         let mut value: serde_json::Value = serde_json::from_str(EMBEDDED_SEED).unwrap();
-        value["content_version"] = serde_json::json!("1.1.0");
+        value["content_version"] = serde_json::json!("99.0.0");
         let bytes = value.to_string().into_bytes();
         let installed = store.install_bytes(&bytes, ContentSource::Update).unwrap();
-        assert_eq!(installed.version, "1.1.0");
-        assert_eq!(store.snapshot().version, "1.1.0");
+        assert_eq!(installed.version, "99.0.0");
+        assert_eq!(store.snapshot().version, "99.0.0");
         assert!(store.previous_file().exists());
 
         let rolled = store.rollback().unwrap();
-        assert_eq!(rolled.version, "1.0.0");
-        assert_eq!(store.snapshot().version, "1.0.0");
-        assert_eq!(store.meta().previous_version.as_deref(), Some("1.1.0"));
+        assert_eq!(rolled.version, base);
+        assert_eq!(store.snapshot().version, base);
+        assert_eq!(store.meta().previous_version.as_deref(), Some("99.0.0"));
 
         let _ = fs::remove_dir_all(root);
     }
@@ -945,16 +952,17 @@ mod tests {
     #[test]
     fn corrupted_current_recovers_previous() {
         let root = temp_root("recover");
+        let base = seed_version();
         let store = ContentStore::new(root.clone());
         let mut value: serde_json::Value = serde_json::from_str(EMBEDDED_SEED).unwrap();
-        value["content_version"] = serde_json::json!("1.1.0");
+        value["content_version"] = serde_json::json!("99.0.0");
         store
             .install_bytes(value.to_string().as_bytes(), ContentSource::Update)
             .unwrap();
 
         fs::write(store.current_file(), b"{ not json").unwrap();
         let reopened = ContentStore::new(root.clone());
-        assert_eq!(reopened.snapshot().version, "1.0.0");
+        assert_eq!(reopened.snapshot().version, base);
         assert_eq!(reopened.snapshot().source, ContentSource::Previous);
 
         let _ = fs::remove_dir_all(root);

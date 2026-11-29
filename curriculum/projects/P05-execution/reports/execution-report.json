@@ -1,0 +1,96 @@
+{
+ "capacity": [
+  {
+   "cost_bps": 3.0,
+   "participation": 0.01
+  },
+  {
+   "cost_bps": 3.6213203435596424,
+   "participation": 0.02
+  },
+  {
+   "cost_bps": 4.854101966249685,
+   "participation": 0.05
+  },
+  {
+   "cost_bps": 6.24341649025257,
+   "participation": 0.1
+  },
+  {
+   "cost_bps": 8.20820393249937,
+   "participation": 0.2
+  },
+  {
+   "cost_bps": 9.715838362577491,
+   "participation": 0.3
+  },
+  {
+   "cost_bps": 12.106601717798215,
+   "participation": 0.5
+  }
+ ],
+ "market": {
+  "arrival_price": 100.0,
+  "daily_volume": 10000000.0,
+  "fee_bps": 0.5,
+  "final_price": 101.00808767527016,
+  "impact_coefficient": 0.1,
+  "spread_bps": 2.0,
+  "target": 1200000.0,
+  "volatility_bps": 150.0
+ },
+ "schedules": [
+  {
+   "average_price": 100.60580785231895,
+   "delay": 188176.96386691977,
+   "execution": 538792.4589157904,
+   "fees": 6036.348471139137,
+   "filled": 1200000.0,
+   "max_participation": 0.1458139534883721,
+   "name": "TWAP",
+   "opportunity": 0.0,
+   "total": 733005.7712538493,
+   "total_bps": 61.083814271154104,
+   "unfilled": 0.0
+  },
+  {
+   "average_price": 100.63768379743006,
+   "delay": 187767.69571674662,
+   "execution": 577452.8611993421,
+   "fees": 6038.261027845804,
+   "filled": 1200000.0,
+   "max_participation": 0.1200000000000001,
+   "name": "VWAP",
+   "opportunity": 0.0,
+   "total": 771258.8179439345,
+   "total_bps": 64.27156816199454,
+   "unfilled": 0.0
+  },
+  {
+   "average_price": 100.6331303892298,
+   "delay": 182329.73305358086,
+   "execution": 481188.9450184921,
+   "fees": 5031.656519461491,
+   "filled": 1000000.0000000001,
+   "max_participation": 0.10000000000000002,
+   "name": "POV 10%",
+   "opportunity": 171229.24621176868,
+   "total": 839779.5808033033,
+   "total_bps": 69.98163173360861,
+   "unfilled": 199999.99999999988
+  },
+  {
+   "average_price": 100.42938691454776,
+   "delay": 245015.40729466456,
+   "execution": 270248.8901626747,
+   "fees": 6025.763214872866,
+   "filled": 1200000.0,
+   "max_participation": 0.44109905595463383,
+   "name": "Almgren-Chriss",
+   "opportunity": 0.0,
+   "total": 521290.0606722121,
+   "total_bps": 43.44083838935101,
+   "unfilled": 0.0
+  }
+ ]
+}

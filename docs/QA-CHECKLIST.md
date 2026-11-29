@@ -6,9 +6,14 @@ installers). Mark each item with the build under test.
 
 ## 0. Automated gates
 
-- [ ] `python tools/verify_content.py` — content, counts, hash, diagrams.
+- [ ] `python tools/verify_curriculum.py` — 17 modules, topics, invariants,
+      project links, deep dives.
+- [ ] `python tools/verify_content.py` — content, counts, hash, diagrams,
+      embedded curriculum and search routes.
+- [ ] `python -m unittest discover -s tests` — P01–P05 and app/curriculum
+      regressions pass.
 - [ ] `node --check ui/js/app.js` and `node --check ui/js/markdown.js`.
-- [ ] `cargo test --manifest-path src-tauri/Cargo.toml` — 12 tests pass.
+- [ ] `cargo test --manifest-path src-tauri/Cargo.toml` — all Rust tests pass.
 - [ ] `npm run build` completes on Windows; macOS and Android jobs are green.
 - [ ] `tools/make_portable.ps1` produces a zip that launches on a clean profile.
 - [ ] `updates/manifest.json` matches `src-tauri/resources/seed.json`
@@ -28,8 +33,8 @@ installers). Mark each item with the build under test.
 
 ## 2. Navigation and reading
 
-- [ ] Every sidebar destination opens: Home, Read, Levels, Tracks, Comp, Org,
-      Checklists, Glossary, Settings, About.
+- [ ] Every sidebar destination opens: Home, Read, Curriculum, Levels, Tracks,
+      Comp, Org, Checklists, Glossary, Settings, About.
 - [ ] Deep links work: `#/read/ch-38`, `#/read/app-b`, `#/comp?band=5&track=research&perf=1.2`.
 - [ ] Previous/next chapter buttons follow document order, including appendices
       and closing.
@@ -43,6 +48,9 @@ installers). Mark each item with the build under test.
 
 - [ ] `Ctrl/⌘ K` and `/` open the palette; `Esc` closes it.
 - [ ] Queries find chapter titles, headings and body text.
+- [ ] Queries find curriculum modules, topic groups, projects, project README
+      and RUNBOOK text, the gate and deep-dive sections; each result opens the
+      correct page or anchor.
 - [ ] Arrow keys and Enter navigate results; the target scrolls to the block.
 - [ ] Unicode and punctuation queries do not throw.
 - [ ] Empty query shows recent/valuable suggestions rather than a blank panel.
@@ -76,7 +84,20 @@ installers). Mark each item with the build under test.
 - [ ] Glossary filter finds terms; A–Z grouping is correct.
 - [ ] Deep links to glossary terms scroll and highlight.
 
-## 7. Settings and content lifecycle
+## 7. Curriculum
+
+- [ ] Curriculum opens with 17 modules across six stages and 10 projects.
+- [ ] Every module opens; topic groups and invariants render; prerequisites link.
+- [ ] Mark a module and a project complete; progress survives relaunch and reset.
+- [ ] The validation gate opens from the curriculum and from search.
+- [ ] Both deep dives render; in-page anchors from search land on the heading.
+- [ ] A project page opens; README and RUNBOOK tabs both render offline.
+- [ ] Hide completed modules hides marked items; the setting persists.
+- [ ] Curriculum goal and default view changes persist after relaunch.
+- [ ] Diagnostics report curriculum counts, project docs and search blocks.
+- [ ] A content edition without a curriculum fails closed with a readable error.
+
+## 8. Settings and content lifecycle
 
 - [ ] Manifest URL rejects `http://` remote URLs, `file:`, credentials and
       non-loopback IPs with a readable message.
@@ -98,7 +119,7 @@ installers). Mark each item with the build under test.
 - [ ] Delete both installed bundles; relaunch restores the seed.
 - [ ] Corrupt `meta.json`; relaunch still opens and rebuilds it.
 
-## 8. Diagnostics and privacy
+## 9. Diagnostics and privacy
 
 - [ ] Diagnostics show app version, platform, data path, content hash, settings
       and last error.
@@ -106,7 +127,7 @@ installers). Mark each item with the build under test.
 - [ ] No chapter text, search query or personal data appears in diagnostics.
 - [ ] Clearing local data removes reading marks/checklists but not content.
 
-## 9. Desktop platform matrix
+## 10. Desktop platform matrix
 
 | Case | Windows 10/11 | macOS 13+ | Notes |
 | --- | --- | --- | --- |
@@ -119,7 +140,7 @@ installers). Mark each item with the build under test.
 | Print / Save as PDF | [ ] | [ ] | Reader and org chart |
 | Sleep/resume | [ ] | [ ] | No blank webview |
 
-## 10. Android
+## 11. Android
 
 - [ ] Install the APK on a phone/emulator (Android 7+).
 - [ ] First run offline shows content.
@@ -131,7 +152,7 @@ installers). Mark each item with the build under test.
 - [ ] Update check over mobile data respects the size and error paths.
 - [ ] APK is signed and installable; version code increases per release.
 
-## 11. Accessibility and content quality
+## 12. Accessibility and content quality
 
 - [ ] Keyboard focus visible on every interactive element.
 - [ ] Colour contrast meets WCAG AA for body text in all themes.
@@ -141,7 +162,7 @@ installers). Mark each item with the build under test.
 - [ ] `prefers-reduced-motion` is honoured.
 - [ ] Spell-check chapter titles, headings, tables and glossary.
 
-## 12. Release packaging
+## 13. Release packaging
 
 - [ ] Version bumped in `package.json`, `src-tauri/Cargo.toml`,
       `src-tauri/tauri.conf.json` and `CHANGELOG.md` (must match).

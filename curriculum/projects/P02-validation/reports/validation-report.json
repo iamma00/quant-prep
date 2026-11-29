@@ -1,0 +1,100 @@
+{
+ "best_annual_sr": 1.6174383864442692,
+ "best_periodic_sr": 0.10188904122621717,
+ "break_even_bps": 49.54850549111661,
+ "capacity_rows": [
+  {
+   "annual_return": 0.21948446767522772,
+   "annual_volatility": 0.1543950420418888,
+   "aum_millions": 10.0,
+   "effective_cost_bps": 6.0,
+   "net_sharpe": 1.4215771748401063
+  },
+  {
+   "annual_return": -0.007315532324772295,
+   "annual_volatility": 0.1543950420418888,
+   "aum_millions": 100.0,
+   "effective_cost_bps": 51.0,
+   "net_sharpe": -0.047381912191115066
+  },
+  {
+   "annual_return": -1.0153155323247722,
+   "annual_volatility": 0.1543950420418888,
+   "aum_millions": 500.0,
+   "effective_cost_bps": 251.0,
+   "net_sharpe": -6.576088965663209
+  },
+  {
+   "annual_return": -2.275315532324773,
+   "annual_volatility": 0.1543950420418888,
+   "aum_millions": 1000.0,
+   "effective_cost_bps": 501.0,
+   "net_sharpe": -14.736972782503331
+  }
+ ],
+ "corrections": [
+  {
+   "method": "bonferroni",
+   "rejected": 0,
+   "tested": 20,
+   "threshold": 0.0025
+  },
+  {
+   "method": "holm",
+   "rejected": 0,
+   "tested": 20,
+   "threshold": 0.05
+  },
+  {
+   "method": "benjamini-hochberg",
+   "rejected": 0,
+   "tested": 20,
+   "threshold": 0.0
+  }
+ ],
+ "cost_rows": [
+  {
+   "annual_return": 0.24972446767522774,
+   "cost_bps": 0.0,
+   "net_sharpe": 1.6174383864442692
+  },
+  {
+   "annual_return": 0.2446844676752278,
+   "cost_bps": 1.0,
+   "net_sharpe": 1.5847948511769092
+  },
+  {
+   "annual_return": 0.23964446767522773,
+   "cost_bps": 2.0,
+   "net_sharpe": 1.5521513159095481
+  },
+  {
+   "annual_return": 0.22452446767522777,
+   "cost_bps": 5.0,
+   "net_sharpe": 1.454220710107467
+  },
+  {
+   "annual_return": 0.19932446767522774,
+   "cost_bps": 10.0,
+   "net_sharpe": 1.2910030337706646
+  }
+ ],
+ "decision": "reject",
+ "deflated": {
+  "benchmark_sr": 0.08742812379246814,
+  "n_obs": 1000,
+  "observed_sr": 0.10188904122621717,
+  "psr": 0.6757633066987114,
+  "trials": 200
+ },
+ "folds": {
+  "first_test": 252,
+  "folds": 11,
+  "last_test": 944,
+  "mean_test": 63.0,
+  "mean_train": 233.36
+ },
+ "observations": 1000,
+ "psr": 0.9993411054877096,
+ "trials": 200
+}

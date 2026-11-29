@@ -94,6 +94,106 @@ def check_document() -> None:
         flush()
 
 
+def check_curriculum(seed: dict) -> None:
+    curriculum = seed.get("curriculum")
+    if not isinstance(curriculum, dict):
+        error("seed has no curriculum bundle")
+        return
+
+    modules = curriculum.get("modules", [])
+    projects = curriculum.get("projects", [])
+    gate = curriculum.get("gate", {})
+    deep_dives = curriculum.get("deep_dives", [])
+    counts = curriculum.get("counts", {})
+
+    if len(modules) != 17:
+        error(f"curriculum must have 17 modules, found {len(modules)}")
+    if len(projects) != 10:
+        error(f"curriculum must have 10 projects, found {len(projects)}")
+    if not gate:
+        error("curriculum gate is missing")
+
+    topics = sum(len(group.get("items", [])) for module in modules for group in module.get("topics", []))
+    invariants = sum(len(module.get("invariants", [])) for module in modules)
+    gate_topics = sum(len(group.get("items", [])) for group in gate.get("topics", []))
+    gate_invariants = len(gate.get("invariants", []))
+    if counts.get("modules") != len(modules):
+        error(f"curriculum counts.modules is {counts.get('modules')}, expected {len(modules)}")
+    if counts.get("topics") != topics + gate_topics:
+        error(f"curriculum counts.topics is {counts.get('topics')}, expected {topics + gate_topics}")
+    if counts.get("invariants") != invariants + gate_invariants:
+        error(f"curriculum counts.invariants is {counts.get('invariants')}, expected {invariants + gate_invariants}")
+    if counts.get("projects") != len(projects):
+        error(f"curriculum counts.projects is {counts.get('projects')}, expected {len(projects)}")
+    if topics + gate_topics < 500:
+        error(f"curriculum has only {topics + gate_topics} topics")
+    if invariants + gate_invariants < 50:
+        error(f"curriculum has only {invariants + gate_invariants} invariants")
+
+    project_ids = {project.get("id") for project in projects}
+    module_ids = {module.get("id") for module in modules}
+    for module in modules:
+        mid = module.get("id", "?")
+        for field in ("id", "title", "why", "build", "finance", "stage_title", "href"):
+            if not str(module.get(field, "")).strip():
+                error(f"curriculum module {mid} is missing {field}")
+        if not str(module.get("href", "")).startswith("#/curriculum/"):
+            error(f"curriculum module {mid} has an invalid href")
+        if not module.get("topics"):
+            error(f"curriculum module {mid} has no topics")
+        if not module.get("invariants"):
+            error(f"curriculum module {mid} has no invariants")
+        if module.get("project") and module["project"] not in project_ids:
+            error(f"curriculum module {mid} points at unknown project {module['project']}")
+        if module.get("topic_count") != sum(len(group.get("items", [])) for group in module.get("topics", [])):
+            error(f"curriculum module {mid} topic_count is stale")
+        if module.get("invariant_count") != len(module.get("invariants", [])):
+            error(f"curriculum module {mid} invariant_count is stale")
+
+    for project in projects:
+        pid = project.get("id", "?")
+        for field in ("id", "title", "path", "summary", "status"):
+            if not str(project.get(field, "")).strip():
+                error(f"curriculum project {pid} is missing {field}")
+        if not project.get("definition_of_done"):
+            error(f"curriculum project {pid} has no definition of done")
+        for doc in ("readme", "runbook"):
+            text = str(project.get(doc, ""))
+            if len(text) < 200:
+                error(f"curriculum project {pid} is missing an embedded {doc}")
+            if not project.get(f"has_{doc}"):
+                error(f"curriculum project {pid} does not flag its {doc}")
+        if project.get("status") not in {"implemented", "planned"}:
+            error(f"curriculum project {pid} has an unknown status {project.get('status')!r}")
+
+    if not gate.get("topics") or not gate.get("invariants"):
+        error("curriculum gate has no topics or invariants")
+    if gate.get("project") and gate["project"] not in project_ids:
+        error(f"curriculum gate points at unknown project {gate['project']}")
+
+    if len(deep_dives) < 2:
+        error(f"expected at least 2 embedded deep dives, found {len(deep_dives)}")
+    for dive in deep_dives:
+        if not str(dive.get("title", "")).strip():
+            error(f"deep dive {dive.get('slug')} has no title")
+        if len(str(dive.get("markdown", ""))) < 500:
+            error(f"deep dive {dive.get('slug')} looks empty")
+        if not str(dive.get("path", "")).startswith("curriculum/"):
+            error(f"deep dive {dive.get('slug')} has an invalid path")
+
+    curriculum_search = [block for block in seed.get("search", []) if block.get("kind")]
+    if len(curriculum_search) < 80:
+        error(f"curriculum search index has only {len(curriculum_search)} blocks")
+    kinds = {block.get("kind") for block in curriculum_search}
+    expected = {"module", "module-group", "project", "project-doc", "gate", "deep-dive", "deep-dive-section"}
+    missing = sorted(expected - kinds)
+    if missing:
+        error(f"curriculum search is missing kinds: {missing}")
+    for block in curriculum_search:
+        if block.get("kind") in {"module", "module-group"} and block.get("id") not in module_ids:
+            error(f"curriculum search block points at unknown module {block.get('id')}")
+
+
 def check_seed() -> None:
     if not SEED.exists():
         error(f"missing content bundle: {SEED}")
@@ -207,8 +307,14 @@ def check_seed() -> None:
 
     known = set(ids)
     for block in seed.get("search", []):
+        if block.get("kind"):
+            if not str(block.get("href", "")).startswith("#/"):
+                error(f"curriculum search block {block.get('kind')}:{block.get('id')} has no in-app href")
+            continue
         if block.get("chapter") not in known:
             error(f"search block points at unknown chapter {block.get('chapter')!r}")
+
+    check_curriculum(seed)
 
     # Heuristic: absolute pay figures would break the relative-only rule.
     comp_text = json.dumps(comp, ensure_ascii=False)

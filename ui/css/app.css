@@ -1567,6 +1567,52 @@ html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-mo
 .modifier-grid > div { display: flex; flex-direction: column; gap: 4px; }
 .modifier-value { font-family: var(--font-mono); font-size: 0.92rem; font-weight: 700; color: var(--teal); }
 
+/* ------------------------------ curriculum ------------------------------ */
+
+.curriculum-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.module-card { display: flex; flex-direction: column; gap: 6px; padding: 20px; border-radius: 16px; }
+.module-card h3 { margin-bottom: 0; line-height: 1.3; }
+.module-card p { flex: 1; }
+.module-card.is-done { border-color: var(--teal); background: linear-gradient(180deg, var(--teal-soft), var(--surface)); }
+.module-card-top { display: flex; align-items: center; gap: 10px; }
+.module-num { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; color: var(--teal); background: var(--teal-soft); border: 1px solid var(--line); border-radius: 999px; padding: 3px 8px; }
+.module-stage { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); }
+.done-tick { margin-left: auto; width: 18px; height: 18px; color: var(--teal); }
+.done-tick svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+.module-meta { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 0.66rem; font-weight: 600; color: var(--faint); text-transform: uppercase; letter-spacing: 0.06em; }
+.module-meta-lg { margin-top: 12px; font-size: 0.7rem; }
+.curriculum-home-card { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 26px 28px; }
+.curriculum-home-card h2 { font-family: var(--font-display); font-size: 1.45rem; margin-bottom: 6px; }
+.curriculum-home-card p { max-width: 70ch; }
+.curriculum-progress-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.curriculum-progress-head h2 { font-family: var(--font-display); font-size: 1.35rem; }
+.curriculum-focus p { max-width: 82ch; }
+.topic-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 28px; margin-top: 14px; }
+.topic-group h3 { font-family: var(--font-display); font-size: 0.95rem; margin-bottom: 8px; }
+.topic-list { display: grid; gap: 4px; margin: 0; padding-left: 18px; font-size: 0.8rem; line-height: 1.5; color: var(--ink-2); }
+.topic-list li::marker { color: var(--teal); }
+.curriculum-list, .curriculum-additions { display: flex; flex-direction: column; gap: 10px; margin: 14px 0 0; padding: 0; list-style: none; }
+.curriculum-list li { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.82rem; line-height: 1.5; }
+.curriculum-list li:last-child { border-bottom: 0; }
+.curriculum-list strong { display: block; color: var(--ink); }
+.curriculum-additions { counter-reset: item; padding-left: 0; }
+.curriculum-additions li { counter-increment: item; position: relative; padding: 6px 0 6px 34px; font-size: 0.82rem; line-height: 1.5; color: var(--ink-2); }
+.curriculum-additions li::before { content: counter(item); position: absolute; left: 0; top: 5px; width: 22px; height: 22px; border-radius: 50%; background: var(--teal-soft); color: var(--teal); font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700; display: grid; place-items: center; }
+.curriculum-additions li strong { color: var(--ink); }
+.addition-note { display: block; margin-top: 2px; font-size: 0.72rem; color: var(--faint); }
+.curriculum-principles li { font-size: 0.84rem; }
+.doc-tabs { display: flex; gap: 8px; }
+
+@media (max-width: 960px) {
+  .topic-groups { grid-template-columns: 1fr; }
+  .curriculum-home-card { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 640px) {
+  .curriculum-progress-head { flex-direction: column; }
+  .module-card { padding: 16px; }
+}
+
 /* ------------------------- settings responsiveness ---------------------- */
 
 @media (max-width: 960px) {
