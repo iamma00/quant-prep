@@ -106,10 +106,10 @@ def check_curriculum(seed: dict) -> None:
     deep_dives = curriculum.get("deep_dives", [])
     counts = curriculum.get("counts", {})
 
-    if len(modules) != 17:
-        error(f"curriculum must have 17 modules, found {len(modules)}")
-    if len(projects) != 10:
-        error(f"curriculum must have 10 projects, found {len(projects)}")
+    if len(modules) != 18:
+        error(f"curriculum must have 18 modules, found {len(modules)}")
+    if len(projects) != 11:
+        error(f"curriculum must have 11 projects, found {len(projects)}")
     if not gate:
         error("curriculum gate is missing")
 

@@ -81,9 +81,9 @@ unexpected version.
 1. Download the portable zip from the release.
 2. Unpack it on a machine with no development tools.
 3. Launch it with the network disconnected: content must appear.
-4. Open **Settings → Content** and confirm edition `1.1.0`, source `seed`,
+4. Open **Settings → Content** and confirm edition `1.2.0`, source `seed`,
    hash, and a writable data path.
-5. Open **Curriculum** and check that 17 modules, 10 projects and both deep
+5. Open **Curriculum** and check that 18 modules, 11 projects and all three deep
    dives render offline, and that a project README and runbook open.
 6. Open the Pages preview; it should load the same content read-only.
 7. On a tagged build, check **About** for the repository link and version.
@@ -99,13 +99,13 @@ python tools/build_content.py          # bump CONTENT_VERSION first
 python tools/verify_content.py
 python tools/make_manifest.py --notes "What changed"
 git add src-tauri/resources/seed.json updates/manifest.json
-git commit -m "content: v1.1.0 - what changed"
+git commit -m "content: v1.2.0 - what changed"
 git push
 ```
 
 Installed apps see the new manifest on their next check. If you need an
 immediate rollout, publish the bundle under a versioned path (for example
-`updates/bundles/seed-1.1.0.json`) and point the manifest at it; GitHub's raw
+`updates/bundles/seed-1.2.0.json`) and point the manifest at it; GitHub's raw
 CDN may otherwise cache the old file for a few minutes.
 
 ## Troubleshooting

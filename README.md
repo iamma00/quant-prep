@@ -18,7 +18,7 @@ Updates are optional and verified.
 | Artefact | Path | What it is |
 | --- | --- | --- |
 | Framework | `quant-org-career-framework.md` | The canonical document: 51 sections, 8 appendices, a start-here chapter and a closing. All 59 core documents plus the wrappers. |
-| Curriculum | `curriculum/` | A 17-module quant-systems curriculum, 877 topics, 96 invariants, a validation gate and 10 projects with runnable code, tests and runbooks. |
+| Curriculum | `curriculum/` | An 18-module quant-systems curriculum, 957 topics, 106 invariants, a validation gate and 11 projects with runnable code, tests and runbooks. |
 | Leveling matrix | `quant-org-leveling-matrix.xlsx` | Twelve formula-driven sheets: levels, tracks, comp bands, comp builder, calibration, org plan, promotion, KPIs, title map, glossary. |
 | Career map | `career-map.html` / `quant-org-career-map.pdf` / `quant-org-career-map.png` | Printable one-page ladder, track and decision-point map. |
 | Portable build | `dist/quant-org-os-*-windows-portable.zip` | One-executable Windows build produced by `tools/make_portable.ps1`. |
@@ -46,21 +46,21 @@ offline on first launch. The 59 core documents (51 + 8) are indexed in
 ## Quant systems curriculum
 
 The app also ships a complete curriculum for the technical work behind the
-organisation: 17 modules, 877 topics, 96 invariants, a validation gate and 10
+organisation: 18 modules, 957 topics, 106 invariants, a validation gate and 11
 projects. It is taught in dependency order, from discrete mathematics and
 stochastic calculus through fixed income, FX, credit, protocols, execution,
-research computing and the core developer stack.
+research computing, data engineering and the core developer stack.
 
 - **Validation before ML.** Leakage, purged walk-forward, multiple testing,
   deflated Sharpe and cost/capacity are a gate, not an appendix.
 - **Maths in four passes.** Intuition, stochastic derivation, numerical
   implementation, then the financial interpretation.
-- **Ten projects.** P01–P05 are implemented with deterministic tests and
-  reports; P06–P10 have executable specifications and fixed acceptance
+- **Eleven projects.** P01-P05 and P11 are implemented with deterministic tests
+  and reports; P06-P10 have executable specifications and fixed acceptance
   contracts. Every project has a README and a runbook covering setup, test,
   benchmark, profile, clean, reproduce, analyze, present and post-mortem.
-- **Deep dives.** Coding patterns and invariants, plus the validation gate,
-  are embedded as searchable pages.
+- **Deep dives.** Coding patterns and invariants, the validation gate and
+  data-pipeline contracts are embedded as searchable pages.
 
 Start at `#/curriculum` in the app, or read
 [`curriculum/README.md`](curriculum/README.md) for the printable route.
@@ -68,8 +68,8 @@ Start at `#/curriculum` in the app, or read
 ## Download
 
 Release binaries are produced by the workflows in `.github/workflows/` and
-attached to a tagged GitHub release. Until a release exists, build from source
-(below); the portable Windows build is a single command.
+attached to a tagged GitHub release. The portable Windows build is also a
+single command from source.
 
 - **Windows (portable)** — `.zip` containing one executable. Unpack and run; no
   installer, no admin rights. Settings and content live in
@@ -98,7 +98,7 @@ npm ci
 npm run dev          # desktop dev window with hot reload of ui/
 npm run build        # optimized desktop bundle (installers need WiX/NSIS once)
 npm test             # Rust unit tests
-python -m unittest discover -s tests   # P01–P05 plus app/curriculum regressions
+python -m unittest discover -s tests   # P01-P05, P11 and app/curriculum regressions
 python tools/verify_curriculum.py
 python tools/verify_content.py
 ```
@@ -131,8 +131,8 @@ npm run android:build    # debug APK by default
 
 - **Read** — a quiet, typographic reader with a table of contents, previous/
   next navigation, reading progress, and deep links (`#/read/ch-38`).
-- **Curriculum** — 17 modules across six stages, a validation gate, two deep
-  dives and ten projects. Progress, a build goal and module/project completion
+- **Curriculum** - 18 modules across six stages, a validation gate, three deep
+  dives and eleven projects. Progress, a build goal and module/project completion
   are stored locally; project READMEs and runbooks are readable offline.
 - **Levels** — all ten bands with mission, scope, ownership, people, horizon
   and promotion criteria.
@@ -186,9 +186,9 @@ quant-org-os/
 ├── quant-org-career-framework.md    # canonical content
 ├── quant-org-leveling-matrix.xlsx   # generated workbook
 ├── career-map.html / .pdf / .png    # generated career map
-├── curriculum/                      # 17 modules, 10 projects, deep dives
+├── curriculum/                      # 18 modules, 11 projects, deep dives
 │   ├── curriculum.json              # generated, embedded in the seed
-│   └── projects/P01…P10/            # code, tests, reports, README + RUNBOOK
+│   └── projects/P01…P11/            # code, tests, reports, README + RUNBOOK
 ├── tests/                           # cross-project Python regression suite
 ├── docs/                            # calibration, architecture, build, QA
 ├── ui/                              # dependency-free frontend

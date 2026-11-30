@@ -6,11 +6,11 @@ installers). Mark each item with the build under test.
 
 ## 0. Automated gates
 
-- [ ] `python tools/verify_curriculum.py` — 17 modules, topics, invariants,
+- [ ] `python tools/verify_curriculum.py` - 18 modules, topics, invariants,
       project links, deep dives.
 - [ ] `python tools/verify_content.py` — content, counts, hash, diagrams,
       embedded curriculum and search routes.
-- [ ] `python -m unittest discover -s tests` — P01–P05 and app/curriculum
+- [ ] `python -m unittest discover -s tests` - P01-P05, P11 and app/curriculum
       regressions pass.
 - [ ] `ctest --test-dir build/p01 --output-on-failure` — the C++23 replay
       matches the Python expected traces.
@@ -88,11 +88,11 @@ installers). Mark each item with the build under test.
 
 ## 7. Curriculum
 
-- [ ] Curriculum opens with 17 modules across six stages and 10 projects.
+- [ ] Curriculum opens with 18 modules across six stages and 11 projects.
 - [ ] Every module opens; topic groups and invariants render; prerequisites link.
 - [ ] Mark a module and a project complete; progress survives relaunch and reset.
 - [ ] The validation gate opens from the curriculum and from search.
-- [ ] Both deep dives render; in-page anchors from search land on the heading.
+- [ ] All three deep dives render; in-page anchors from search land on the heading.
 - [ ] A project page opens; README and RUNBOOK tabs both render offline.
 - [ ] Hide completed modules hides marked items; the setting persists.
 - [ ] Curriculum goal and default view changes persist after relaunch.

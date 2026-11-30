@@ -1,0 +1,17 @@
+TICKS
+event_id,event_time_ms,ingest_time_ms,symbol,price_e4,qty,side,venue
+e201,1700000040000,1700000040050,BTCUSD,1000000,10,B,XASE
+e202,1700000042000,1700000042050,BTCUSD,1001000,5,S,XASE
+e204,1700000044000,1700000044050,BTCUSD,1002000,3,B,XASE
+e205,1700000050000,1700000050050,ETHUSD,2000000,4,S,XASE
+BARS
+symbol,bar_start_ms,open_e4,high_e4,low_e4,close_e4,volume,notional_e4,vwap_e4,trade_count
+BTCUSD,1700000040000,1000000,1002000,1000000,1002000,18,18011000,1000611,3
+ETHUSD,1700000040000,2000000,2000000,2000000,2000000,4,8000000,2000000,1
+QUARANTINE
+line_no,event_id,reason
+4,e203,LATE_EVENT
+7,e206,LATE_EVENT
+MANIFEST
+{"bar_ms":60000,"counts":{"accepted":4,"bars":2,"duplicates":0,"input":6,"quarantined":2},"hashes":{"bars_fnv1a64":"d0fcafe3f1f0de19","quarantine_fnv1a64":"523cac6236d8013f","ticks_fnv1a64":"b52f8795f77f290f"},"lateness_ms":5000,"max_event_time_ms":1700000050000,"max_skew_ms":1000,"symbols":["BTCUSD","ETHUSD","SOLUSD"]}
+END

@@ -21,9 +21,10 @@ This file is generated. It proves that every domain from the source brief has a 
 | M15 | Paper reading and scientific literacy | Validation gate | 4 | 37 | 5 | P02 |
 | M16 | Oral and written quant communication | Professional judgment | 5 | 46 | 7 | P02 |
 | M17 | Trading psychology and decision quality | Professional judgment | 4 | 49 | 5 | P10 |
+| M18 | Market data engineering and lineage | Foundations | 8 | 80 | 10 | P11 |
 | Gate | Validation gate: before any model or ML | Validation gate | 3 | 15 | 5 | P02 |
 
-**Total:** 17 modules, 877 topics, 96 invariants, 10 projects.
+**Total:** 18 modules, 957 topics, 106 invariants, 11 projects.
 
 ## Source-domain mapping
 

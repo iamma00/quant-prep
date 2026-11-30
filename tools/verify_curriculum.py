@@ -132,8 +132,8 @@ def check_counts(data: dict) -> None:
         error(f"topic count is {counts['topics']}, expected {topics}")
     if counts["invariants"] != invariants:
         error(f"invariant count is {counts['invariants']}, expected {invariants}")
-    if counts["modules"] != 17:
-        error(f"expected 17 modules, found {counts['modules']}")
+    if counts["modules"] != 18:
+        error(f"expected 18 modules, found {counts['modules']}")
     if counts["projects"] != len(data["projects"]):
         error("project count mismatch")
     if len(data["highest_value"]) != 20:

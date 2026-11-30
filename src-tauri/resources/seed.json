@@ -1,8 +1,8 @@
 {
  "schema_version": 1,
- "content_version": "1.1.0",
+ "content_version": "1.2.0",
  "app_min_version": "0.1.0",
- "generated_at": "2026-11-28T13:36:49+00:00",
+ "generated_at": "2026-11-30T10:51:58+00:00",
  "title": "The Quant Firm Operating System",
  "subtitle": "Organization Design, Leveling & Career Journeys for an Algorithmic Trading Business",
  "edition": "Version 1.0 · November 2026",
@@ -45,9 +45,9 @@
   "levels": 10,
   "tracks": 9,
   "glossary": 67,
-  "modules": 17,
-  "topics": 877,
-  "projects": 10
+  "modules": 18,
+  "topics": 957,
+  "projects": 11
  },
  "parts": [
   {
@@ -2609,15 +2609,15 @@
  },
  "curriculum": {
   "schema_version": 1,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Quant Systems Curriculum",
   "subtitle": "From discrete mathematics and stochastic calculus to production trading systems",
   "counts": {
-   "modules": 17,
+   "modules": 18,
    "stages": 6,
-   "topics": 877,
-   "invariants": 96,
-   "projects": 10,
+   "topics": 957,
+   "invariants": 106,
+   "projects": 11,
    "phases": 6,
    "priorities": 7,
    "highest_value": 20
@@ -4554,6 +4554,165 @@
     "topic_count": 49,
     "invariant_count": 5,
     "href": "#/curriculum/m17-psychology"
+   },
+   {
+    "id": "m18-data-engineering",
+    "number": 18,
+    "title": "Market data engineering and lineage",
+    "stage": "foundations",
+    "prerequisites": [
+     "m12-research-computing"
+    ],
+    "why": "Research is only as good as the tape it stands on. A backtest inherits every duplicate, late event, silent schema change and timezone mistake in its input. This module treats ingestion, validation, storage, orchestration and lineage as part of the hypothesis, not as plumbing that someone else owns.",
+    "topics": [
+     {
+      "group": "Ingestion and transport",
+      "items": [
+       "Batch, micro-batch and streaming ingestion",
+       "FIX, ITCH, OUCH and PCAP adapters",
+       "Message buses and durable queues",
+       "At-least-once, at-most-once and effectively-once delivery",
+       "Backpressure and bounded buffers",
+       "Compression and checksum verification",
+       "Schema registry and wire-format versioning",
+       "Clock synchronisation and timestamp sources",
+       "Raw landing zone and immutable bronze layer",
+       "Replay from the original transport log"
+      ]
+     },
+     {
+      "group": "Contracts and validation",
+      "items": [
+       "Explicit column types, units and null semantics",
+       "Integer prices and fixed-point quantities",
+       "Strict parsing versus silent coercion",
+       "Range, monotonicity and referential checks",
+       "Row conservation as a first-class invariant",
+       "Fail-closed versus fail-open policy",
+       "Quarantine tables with line numbers and reasons",
+       "Data contracts between producers and consumers",
+       "Schema evolution and compatibility modes",
+       "Synthetic cases for every rejection reason"
+      ]
+     },
+     {
+      "group": "Identity, duplicates and idempotency",
+      "items": [
+       "Natural keys versus surrogate event identifiers",
+       "Exact duplicates versus conflicting duplicates",
+       "Deduplication windows and retained history",
+       "Idempotent writes and upserts",
+       "Idempotency keys and exactly-once boundaries",
+       "Transaction boundaries across sinks",
+       "Retry storms and poison messages",
+       "Dead-letter queues and manual replay",
+       "Backfill overlap with live traffic",
+       "Reconciliation after a partial write"
+      ]
+     },
+     {
+      "group": "Event time, watermarks and replay",
+      "items": [
+       "Event time versus ingest time versus processing time",
+       "Allowed lateness and watermark advancement",
+       "Out-of-order arrivals and deterministic sorting",
+       "Session, tumbling and sliding windows",
+       "Late-data policy: drop, quarantine or revise",
+       "Deterministic replay of a historical tape",
+       "Clock skew between venue and collector",
+       "Time-zone and daylight-saving boundaries",
+       "Exchange calendars and trading sessions",
+       "Reprocessing with the original event timestamps"
+      ]
+     },
+     {
+      "group": "Storage, layout and table formats",
+      "items": [
+       "Parquet, Arrow and column-oriented scans",
+       "Partitioning by date, symbol and venue",
+       "Small-file compaction and retention",
+       "Immutable snapshots and time travel",
+       "ACID table formats and transactional commits",
+       "Catalogues and dataset registries",
+       "Hot, warm and cold storage tiers",
+       "Row-group statistics and predicate pushdown",
+       "Sort order and compression trade-offs",
+       "Local-first caches and offline research"
+      ]
+     },
+     {
+      "group": "Orchestration and operations",
+      "items": [
+       "DAGs, dependencies and idempotent tasks",
+       "Scheduling, retries and exponential backoff",
+       "Backfills, re-runs and late-arriving partitions",
+       "Service-level objectives and freshness budgets",
+       "Alerting on quality, freshness and volume",
+       "Runbooks and on-call ownership",
+       "Blue/green and shadow pipelines",
+       "Cost and capacity monitoring",
+       "Disaster recovery and restore drills",
+       "Kill switch for a corrupt downstream feed"
+      ]
+     },
+     {
+      "group": "Quality, lineage and governance",
+      "items": [
+       "Completeness, uniqueness, validity and timeliness",
+       "Volume, distribution and freshness anomalies",
+       "Column-level lineage and impact analysis",
+       "Dataset fingerprints and manifests",
+       "Code revision, environment and seed capture",
+       "Data licences and redistribution limits",
+       "Personal data and permitted-use boundaries",
+       "Retention, deletion and legal hold",
+       "Access control and audit trails",
+       "Blameless data-incident post-mortems"
+      ]
+     },
+     {
+      "group": "Bars, features and point-in-time correctness",
+      "items": [
+       "Time, tick, volume and dollar bars",
+       "Trade bars versus quote bars",
+       "OHLCV, VWAP and notional reconciliation",
+       "Corporate actions and price adjustment",
+       "Availability time versus period time",
+       "Point-in-time joins and as-of semantics",
+       "Survivorship-free universes",
+       "Feature stores and training-serving skew",
+       "Leakage audits for derived features",
+       "Bar construction as a versioned contract"
+      ]
+     }
+    ],
+    "invariants": [
+     "Every input row is accepted or quarantined with a reason; input equals accepted plus quarantined.",
+     "A record is identified by source and event id, and the duplicate policy is explicit and tested.",
+     "Accepted events are ordered by event time and then event id, never by hash iteration order.",
+     "Event time, ingest time and processing time are separate; lateness is measured against a declared watermark.",
+     "Every published output is an immutable snapshot with counts, hashes and the code revision that produced it.",
+     "A retry or backfill is idempotent and cannot double-count volume, notional or trades.",
+     "Bar volume and notional reconcile exactly to the accepted ticks that built them.",
+     "A point-in-time join uses availability time; no future row can enter a feature or a label.",
+     "Schema changes are versioned and rejected before ingestion, never coerced silently.",
+     "A pipeline failure fails closed and leaves downstream consumers on the last verified snapshot."
+    ],
+    "build": "Implement P11: a deterministic tick pipeline in Python and C++23 with identical golden bundles, explicit quarantine reasons, integer OHLCV bars and a manifest that proves row conservation and reproducibility.",
+    "finance": "A price series is a claim about what was knowable and when. Data engineering is how that claim becomes auditable; without it, alpha is usually a timestamp bug with a good story.",
+    "project": "P11",
+    "deep_dive": "curriculum/deep-dives/data-pipeline-contracts.md",
+    "slug": "m18-market-data-engineering-and-lineage",
+    "stage_title": "Foundations",
+    "stage_order": 0,
+    "prerequisite_titles": [
+     "M12 · Researcher computing and data engineering"
+    ],
+    "project_title": "Deterministic market-data pipeline",
+    "project_path": "curriculum/projects/P11-data-pipeline",
+    "topic_count": 80,
+    "invariant_count": 10,
+    "href": "#/curriculum/m18-data-engineering"
    }
   ],
   "gate": {
@@ -4919,6 +5078,40 @@
     "runbook": "# P10 runbook (planned)\n\nThe implementation is not yet in the repository. This runbook fixes setup, test, benchmark, profile, clean, reproduce, analyze, present and post-mortem for drills and real incidents.\n\n## 0. Prerequisites (target)\n\n- Rust stable and Python 3.12+.\n- A disposable environment for destructive drills.\n- A named incident commander for every drill.\n\n## 1. Setup\n\n```bash\ncd curriculum/projects/P10-reliability\ncargo build --release\nexport PYTHONPATH=\"$PWD/python\"\npython -m drill --help\n```\n\n## 2. Drill catalogue\n\n| Drill | Injection | Pass condition |\n|---|---|---|\n| Feed stall | stop the feed process | detection < 60 s; containment < 5 min |\n| Corrupted log | flip a byte | recovery to the prior record; offset reported |\n| Kill switch | press with strategy down | all new orders blocked; audit entry present |\n| Failover | partition the leader | stale writer rejected; state reconciled |\n| Reconciliation | inject a position mismatch | trading refused until resolved |\n| Restart | kill and restart | state hash matches; no duplicate orders |\n\n## 3. Run a drill\n\n```bash\npython -m drill run --scenario feed-stall --seed 7\npython -m drill report --out reports/drill-report.md --json reports/drill-report.json\n```\n\nRecord: start time, detection time, containment time, recovery time, evidence hashes and the decision log.\n\n## 4. Test\n\n```bash\ncargo test --release\npython -m unittest discover -s tests -p \"test_p10_*.py\" -v\n```\n\n## 5. Benchmark\n\n```bash\nfor seed in 1 2 3 4 5; do\n  python -m drill run --scenario feed-stall --seed \"$seed\"\ndone\npython -m drill report --out reports/benchmark.md --json reports/benchmark.json\n```\n\nRecord detection, containment and recovery seconds for every run, then report the median and the worst case. A single drill is an anecdote; the worst case is the operating number.\n\n## 6. Profile\n\n```bash\npython -m cProfile -s cumtime -m drill run --scenario feed-stall --seed 7\n```\n\nProfile the detector, the clock path and the state reconciliation. If report formatting dominates, the drill is measuring presentation rather than detection.\n\n## 7. Clean\n\n```bash\nfind . -name __pycache__ -type d -prune -exec rm -rf {} +\nrm -rf artifacts/scratch reports/benchmark-* reports/profile-*\ncargo clean\npython -m drill report --out reports/drill-report.md --json reports/drill-report.json\n```\n\nReset the disposable environment after every drill. Never reuse a dirty state for a failover or reconciliation test.\n\n## 8. Analyze\n\n- How long until detection? Until containment? Until recovery?\n- Did the kill switch work without the strategy process?\n- Did restart reproduce the state hash?\n- Did failover produce exactly one writer?\n- Was reconciliation authoritative before trading resumed?\n- Which decision took longest, and why?\n- What evidence was preserved, and what was lost?\n- Which action item from the last post-mortem is still open?\n\n## 9. Incident runbook\n\n### First five minutes\n\n1. Declare the incident and open the channel.\n2. State impact in one sentence.\n3. Contain: halt, cancel or flatten.\n4. Assign incident commander, operations, communications and scribe.\n5. Set the next update time.\n6. Preserve evidence before changing state.\n\n### Communication cadence\n\n- Internal: every 15 minutes, even with no change.\n- External: according to the regulatory and client timeline.\n- Status format: impact, action, next update, owner.\n\n### Recovery\n\n1. Reconcile positions and open orders.\n2. Verify the state hash.\n3. Confirm the kill-switch state and the re-enable approvals.\n4. Resume in stages: read-only, passive, full.\n5. Monitor the first hour against the pre-incident baseline.\n\n## 10. Post-mortem template\n\n```markdown\n## Summary\nOne paragraph: what broke, for how long, and the impact.\n\n## Timeline (UTC)\n- HH:MM — event\n- HH:MM — detection\n- HH:MM — containment\n- HH:MM — recovery\n\n## Impact\nP&L, risk, clients, regulatory, duration.\n\n## Trigger\nThe event that started the failure.\n\n## Root cause\nThe control or invariant that failed.\n\n## Contributing factors\nDesign, tests, monitoring, staffing, incentives.\n\n## What went well\nDetection, containment, communication.\n\n## What was luck\nAnything that worked without a control.\n\n## Actions\n| Action | Owner | Date | Test that proves it |\n|---|---|---|---|\n\n## Evidence\nCommit, logs, hashes, replay command.\n```\n\nBlame-free does not mean consequence-free. Separate the decision process from the outcome, then hold the actions to a date.\n\n## 11. Ready criteria\n\n- [ ] Every drill in the catalogue has been run and evidenced.\n- [ ] Kill switch is reachable with the strategy process stopped.\n- [ ] Restart reproduces the state hash.\n- [ ] Failover rejects the stale writer.\n- [ ] Reconciliation gates trading.\n- [ ] Post-mortem contains every required section.\n- [ ] Open actions have owners and dates.\n",
     "has_readme": true,
     "has_runbook": true
+   },
+   {
+    "id": "P11",
+    "title": "Deterministic market-data pipeline",
+    "status": "implemented",
+    "stack": [
+     "Python 3.12+",
+     "C++23",
+     "CMake"
+    ],
+    "modules": [
+     "m18-data-engineering",
+     "m12-research-computing",
+     "m13-core-developer"
+    ],
+    "path": "curriculum/projects/P11-data-pipeline",
+    "summary": "A Python reference and a C++23 writer that ingest the same tick tape, reject or quarantine every bad row with a reason, build integer one-minute bars and emit byte-identical bundles with an FNV-1a lineage manifest.",
+    "definition_of_done": [
+     "Python and C++ produce byte-identical bundles for every shared case.",
+     "Every input row is accepted or quarantined; totals reconcile after every run.",
+     "Duplicate, late and invalid rows have explicit machine-readable reasons.",
+     "Bar volume, notional, OHLC ordering and integer VWAP satisfy their invariants.",
+     "The manifest fingerprints ticks, bars and quarantine and records the policy.",
+     "A generated tape benchmarks the pipeline and re-runs produce the same fingerprint."
+    ],
+    "module_titles": [
+     "M18 · Market data engineering and lineage",
+     "M12 · Researcher computing and data engineering",
+     "M13 · Core developer and operating-system knowledge"
+    ],
+    "readme": "# P11 - Deterministic market-data pipeline\n\nA small production-shaped data pipeline implemented twice: a readable Python\nreference and a C++23 writer. Both consume the same tick tape, apply the same\nvalidation and lateness policy, build one-minute bars and emit the same bytes.\n\nThe point is not to move CSV files. The point is to make the data path\n**auditable**: every input row is either accepted or quarantined with a reason,\nevery output is deterministic, and the manifest fingerprints the exact files\nthat downstream research will use.\n\n## What is implemented\n\n| Stage | Python | C++23 |\n|---|---|---|\n| Strict CSV schema and integer parsing | `datapipe/pipeline.py` | `cpp/src/pipeline.cpp` |\n| Duplicate and conflicting-duplicate detection | yes | yes |\n| Event-time, ingest-time and clock-skew checks | yes | yes |\n| Late-data watermark and quarantine | yes | yes |\n| Deterministic sort by `(event_time_ms, event_id)` | yes | yes |\n| One-minute OHLCV and integer VWAP bars | yes | yes |\n| Quarantine with line number and reason | yes | yes |\n| FNV-1a manifest over outputs | yes | yes |\n| CLI `bundle`, `run`, `verify`, `report`, `bench` | yes | `bundle`, `run`, `verify`, `bench` |\n| Golden bundles and unit tests | `tests/test_p11_pipeline.py` | `cpp/tests/test_pipeline.cpp` |\n\nBoth writers use integer prices (`price_e4`, ten-thousandths) and integer\nquantities. No floating point appears in the output path, so the two languages\ncannot disagree about formatting or rounding.\n\n## Quick start\n\n```bash\ncd curriculum/projects/P11-data-pipeline\nexport PYTHONPATH=\"$PWD/python\"\n\npython -m datapipe bundle cases/01-clean.csv\npython -m datapipe verify cases/03-late.csv\npython -m datapipe run cases/01-clean.csv --out-dir out/01-clean\npython -m datapipe report --cases cases \\\n  --out reports/pipeline-report.md \\\n  --json reports/pipeline-report.json\n```\n\n`bundle` prints the canonical text used by the golden tests:\n\n```\nTICKS\n...\nBARS\n...\nQUARANTINE\n...\nMANIFEST\n{...}\nEND\n```\n\n`run` writes the same content as separate files: `ticks.csv`, `bars.csv`,\n`quarantine.csv`, `manifest.json` and `bundle.txt`.\n\n## C++23 build\n\n```bash\ncmake -S curriculum/projects/P11-data-pipeline/cpp -B build/p11 \\\n  -DCMAKE_BUILD_TYPE=Release\ncmake --build build/p11 --parallel 4\nctest --test-dir build/p11 --output-on-failure\n```\n\nOr run the CLI directly:\n\n```bash\nbuild/p11/bin/p11_pipeline verify \\\n  curriculum/projects/P11-data-pipeline/cases/01-clean.csv\n```\n\nThe C++ test binary compares every `cases/*.csv` bundle with\n`expected/*.out`. The Python test does the same. Matching both against the same\ngolden files is the cross-language contract.\n\n## Input contract\n\nHeader:\n\n```text\nevent_id,event_time_ms,ingest_time_ms,symbol,price_e4,qty,side,venue\n```\n\n- `event_id`: unique string; the first occurrence wins.\n- `event_time_ms`: exchange event time, Unix milliseconds.\n- `ingest_time_ms`: local receive time, Unix milliseconds.\n- `symbol`: one of `BTCUSD`, `ETHUSD`, `SOLUSD` by default.\n- `price_e4`: integer price in ten-thousandths; must be positive.\n- `qty`: integer quantity; must be positive.\n- `side`: `B` or `S`.\n- `venue`: non-empty venue code.\n\nThe parser is intentionally strict. Quoted commas, floating-point prices and\nimplicit schemas are rejected rather than guessed.\n\n## Policy\n\n| Rule | Behaviour |\n|---|---|\n| Malformed row | `MALFORMED_ROW` |\n| Empty event ID | `BAD_EVENT_ID` |\n| Exact duplicate ID and payload | `DUPLICATE` |\n| Same ID, different payload | `DUPLICATE_CONFLICT` |\n| Unparseable or negative timestamp | `BAD_TIMESTAMP` |\n| Event time more than 1,000 ms after ingest | `EVENT_AFTER_INGEST` |\n| Symbol outside the configured universe | `UNKNOWN_SYMBOL` |\n| Non-positive price | `BAD_PRICE` |\n| Non-positive quantity | `BAD_QTY` |\n| Side not `B`/`S` | `BAD_SIDE` |\n| Empty venue | `BAD_VENUE` |\n| Event older than max event time minus 5,000 ms | `LATE_EVENT` |\n\nQuarantine is not deletion. Every rejected row remains in `quarantine.csv` with\nits original line number and a machine-readable reason. A data-quality alert can\nbe built from the reason counts without re-reading the raw feed.\n\n## Output contract\n\n`ticks.csv` contains accepted ticks sorted by `(event_time_ms, event_id)`.\n`bars.csv` contains one row per `(symbol, bar_start_ms)` with open, high, low,\nclose, volume, notional, integer VWAP and trade count. `manifest.json` contains:\n\n- the policy (`bar_ms`, `lateness_ms`, `max_skew_ms`, symbols);\n- counts (`input`, `accepted`, `quarantined`, `duplicates`, `bars`);\n- FNV-1a fingerprints of the three CSV payloads;\n- the maximum accepted event time.\n\nFNV-1a is used because it is trivial to implement identically in both languages\nand adequate for detecting accidental drift. It is not a cryptographic\nsignature. Production lineage should use SHA-256 or BLAKE3 from a maintained\nlibrary and should sign the manifest.\n\n## Invariants\n\n- `input_rows = accepted + quarantined`.\n- Accepted event IDs are unique.\n- Accepted ticks are sorted by `(event_time_ms, event_id)`.\n- Bar volume equals accepted tick volume.\n- Bar trade count equals accepted tick count.\n- OHLC ordering holds and VWAP equals rounded `notional / volume`.\n- Every bar start is aligned to the configured bar size.\n- Re-running the same input produces the same fingerprint.\n\nThe pipeline fails closed if an invariant is violated.\n\n## Layout\n\n```text\nP11-data-pipeline/\n  cases/                  shared input tapes\n  expected/               canonical bundles used by both test suites\n  python/datapipe/        Python reference pipeline, report and CLI\n  cpp/                    C++23 pipeline, CLI, tests and benchmark\n  reports/                generated Markdown and JSON report\n  README.md\n  RUNBOOK.md\n```\n\n## Limits and production upgrades\n\n- The tape is CSV, not a real feed. A production adapter would ingest FIX,\n  ITCH, PCAP or a message bus and preserve the same normalized contract.\n- The watermark is based on the maximum event time seen, not on a distributed\n  event-time system. For out-of-order streams, use a proper watermark and\n  allowed-lateness operator with checkpointed state.\n- FNV-1a is a drift detector, not a security primitive.\n- The pipeline is single-process. The next step is partitioned parallel\n  processing with a deterministic merge, then a replayable exactly-once sink.\n- Schema evolution is deliberately out of scope. A production registry would\n  version the header and reject incompatible changes before ingestion.\n",
+    "runbook": "# P11 runbook\n\nSetup, test, benchmark, profile, clean, reproduce, analyze, present and\npost-mortem for the deterministic data pipeline.\n\n## 0. Prerequisites\n\n- Python 3.12+ (stdlib only).\n- C++23 compiler, CMake 3.25+ and CTest for the second implementation.\n- No network access is required.\n\n## 1. Setup\n\n```bash\ncd curriculum/projects/P11-data-pipeline\nexport PYTHONPATH=\"$PWD/python\"\npython -m datapipe --help\n```\n\nFor C++:\n\n```bash\ncmake -S cpp -B ../../../build/p11 -DCMAKE_BUILD_TYPE=Release\ncmake --build ../../../build/p11 --parallel 4\n```\n\nThe build directory is ignored by Git. Adjust the relative path if you build\nfrom the repository root.\n\n## 2. Test\n\nPython:\n\n```bash\ncd curriculum/projects/P11-data-pipeline\nPYTHONPATH=python python -m unittest discover -s ../../../tests -p \"test_p11*.py\" -v\n```\n\nC++:\n\n```bash\nctest --test-dir ../../../build/p11 --output-on-failure\n```\n\nThe two suites must agree on every `expected/*.out` bundle. A failure means the\ntwo implementations diverged or the golden output changed without a policy\ndecision.\n\n## 3. Benchmark\n\nUse a generated tape rather than a toy case:\n\n```bash\ncd curriculum/projects/P11-data-pipeline\nPYTHONPATH=python python -m datapipe bench --rows 200000 --iterations 3\npython -c \"from datapipe import generate_csv; open('cases/generated-200k.csv','w',newline='\\\\n').write(generate_csv(200000))\"\n../../../build/p11/bin/p11_bench cases/generated-200k.csv 5\n```\n\nRecord rows, accepted/quarantined counts, median seconds and rows/second. Run\nthree times. The Python number is a reference, not a target; the C++ number is\nthe one to compare across commits.\n\n## 4. Profile\n\nPython:\n\n```bash\npython -m cProfile -s cumtime -m datapipe bundle cases/generated-200k.csv > /dev/null\n```\n\nMost time should sit in parsing, duplicate lookup, sorting and bar updates. If\nreport or Markdown code dominates, the benchmark is measuring the wrong path.\n\nC++:\n\n```bash\nperf record -g ../../../build/p11/bin/p11_pipeline verify cases/generated-200k.csv\nperf report\n```\n\nOn Windows use Visual Studio's profiler or `perf` from the platform toolchain.\nLook for allocation in the row splitter and map lookups before optimizing.\n\n## 5. Clean\n\n```bash\ncd curriculum/projects/P11-data-pipeline\nrm -rf out\nrm -f cases/generated-200k.csv\nfind . -name __pycache__ -type d -prune -exec rm -rf {} +\nrm -rf ../../../build/p11\n```\n\nNever hand-edit `expected/*.out`. Regenerate them only after a documented policy\nchange, and review the diff line by line.\n\n## 6. Reproduce\n\n```bash\ncd curriculum/projects/P11-data-pipeline\nPYTHONPATH=python python -m datapipe report --cases cases \\\n  --out reports/pipeline-report.md \\\n  --json reports/pipeline-report.json\n```\n\nRun the report twice and compare hashes. The expected totals are:\n\n| Metric | Value |\n| --- | ---: |\n| Cases | 4 |\n| Input rows | 32 |\n| Accepted ticks | 18 |\n| Quarantined rows | 14 |\n| Bars | 9 |\n\nIf a count changes, identify whether the input, the policy or the code changed.\n\"Do not know yet\" is not an acceptable explanation for a data-count change.\n\n## 7. Analyze\n\nFor each case, inspect:\n\n- the quarantine reasons and the line numbers;\n- the accepted tick ordering around late and out-of-order events;\n- bar volume and trade-count reconciliation;\n- the manifest fingerprint and max event time;\n- duplicate rate and conflict rate as data-quality metrics.\n\nA useful exercise: add one new case with a time-zone or session boundary and\nexplain why the pipeline does or does not need calendar-aware bars. The current\ncontract is event-time UTC milliseconds; calendar logic belongs in a later\nstage, not in this tape parser.\n\n## 8. Present\n\nDeliver a five-minute explanation:\n\n1. The input contract and why prices are integers.\n2. The three failure classes: malformed, duplicate, late.\n3. How row conservation and bar reconciliation are proven.\n4. The manifest and why a fingerprint is part of lineage.\n5. What would change for a partitioned, exactly-once production pipeline.\n\nShow the same bundle from Python and C++ and point at the matching fingerprint.\n\n## 9. Post-mortem\n\nWhen a run fails, answer:\n\n- **Trigger:** which input row or policy change surfaced the failure?\n- **Root cause:** parser, duplicate policy, watermark, bar aggregation or\n  manifest writing?\n- **Detection:** which invariant or golden test caught it, and how quickly?\n- **Impact:** which downstream bars or research results are invalid?\n- **Containment:** quarantine the affected partition and freeze downstream use.\n- **Prevention:** add a case, an invariant and a CI check, not just a patch.\n- **Owner and review date:** who signs off on re-enabling the pipeline?\n\nA data pipeline post-mortem is blameless about people and ruthless about\ncontracts. If a silent drop was possible, the contract was underspecified.\n",
+    "has_readme": true,
+    "has_runbook": true
    }
   ],
   "priorities": [
@@ -4926,13 +5119,13 @@
     "rank": 1,
     "title": "Implement project code",
     "status": "started",
-    "detail": "P01-P05 are implemented with tests and reports; P06-P10 have executable specifications and runbooks. P06 is the next build."
+    "detail": "P01-P05 and P11 are implemented with tests and reports; P06-P10 have executable specifications and runbooks. P06 is the next build."
    },
    {
     "rank": 2,
     "title": "Add a complete test suite",
     "status": "started",
-    "detail": "P01 has Python and C++ tests plus cross-language replay cases. P02-P05 have deterministic unit tests. App tests and CI wiring are next."
+    "detail": "P01 and P11 have Python and C++ tests plus cross-language byte comparisons. P02-P05 have deterministic unit tests. App tests and CI wiring cover both surfaces."
    },
    {
     "rank": 3,
@@ -4962,7 +5155,7 @@
     "rank": 7,
     "title": "Add implementation runbooks",
     "status": "implemented",
-    "detail": "P01-P10 have setup, test, benchmark, profile, clean, reproduce, analyze, present and post-mortem sections; P01-P05 also have generated reports."
+    "detail": "P01-P11 have setup, test, benchmark, profile, clean, reproduce, analyze, present and post-mortem sections; P01-P05 and P11 also have generated reports."
    }
   ],
   "highest_value": [
@@ -5035,14 +5228,14 @@
    {
     "rank": 12,
     "topic": "Alternative-data governance",
-    "where": "m09 / m12",
+    "where": "m18 / m09",
     "status": "specified"
    },
    {
     "rank": 13,
     "topic": "Clock, timestamp, packet-loss and replay correctness",
-    "where": "m10 / P07",
-    "status": "specified"
+    "where": "m18 / P11",
+    "status": "implemented"
    },
    {
     "rank": 14,
@@ -5083,8 +5276,8 @@
    {
     "rank": 20,
     "topic": "Reproducibility and data lineage",
-    "where": "m12 / P02",
-    "status": "started"
+    "where": "m18 / P11",
+    "status": "implemented"
    }
   ],
   "phases": [
@@ -5107,13 +5300,15 @@
     "weeks": "2-6",
     "modules": [
      "m12-research-computing",
+     "m18-data-engineering",
      "m14-rust-cpp",
      "gate-validation"
     ],
-    "project": "P02",
-    "outcome": "A reproducible validation report with purged folds, deflated Sharpe and a negative-results entry.",
+    "project": "P02/P11",
+    "outcome": "A reproducible validation report plus a deterministic Python/C++ data pipeline with quarantine, bars, a manifest and a negative-results entry.",
     "module_titles": [
      "M12 · Researcher computing and data engineering",
+     "M18 · Market data engineering and lineage",
      "M14 · Rust and modern C++ systems",
      "Validation gate: before any model or ML"
     ]
@@ -5201,6 +5396,12 @@
     "title": "Coding patterns with invariants",
     "path": "curriculum/deep-dives/01-coding-patterns-and-invariants.md",
     "markdown": "# Coding patterns with invariants\n\nInterview practice usually presents coding as a list of isolated puzzles. Production trading systems reward something narrower and more valuable: a small set of patterns whose invariants you can state, test and instrument under concurrency, failure and replay.\n\nThis deep dive is the reference for M01 and for the coding sections of M13 and M14. Every pattern has four parts:\n\n1. **Invariant** — the property that must hold after every operation.\n2. **Failure mode** — the way a plausible implementation breaks it.\n3. **Test** — the smallest test that would have caught the failure.\n4. **Trading use** — where the pattern appears in a real system.\n\nUse the pattern, not the puzzle. If a problem does not reduce to one of these, write down its invariant first.\n\n## 1. Bounded queue / ring buffer\n\n**Invariant.** `0 <= head, tail < capacity`; the number of readable elements equals `(tail - head + capacity) % capacity`; a producer never overwrites an unread element without an explicit overwrite policy.\n\n**Failure mode.** Using `head == tail` for both empty and full, then treating one as the other. Another: publishing `tail` before writing the slot, so a consumer reads stale memory.\n\n**Test.** Single producer and consumer, capacity 2, interleave writes and reads, assert FIFO order and that a full queue rejects rather than corrupts. Under TSan, assert no data race on the slot.\n\n**Trading use.** Market-data ingestion, order-gateway queues, logging, metrics export. The lock-free single-producer/single-consumer ring is the canonical low-latency structure.\n\n## 2. LRU cache\n\n**Invariant.** Every key in the hash map appears exactly once in the intrusive list; list order is recency order; `size <= capacity` after every operation.\n\n**Failure mode.** Updating the map without unlinking the old list node, or evicting the tail without erasing the map entry. The two structures silently diverge and the cache grows without bound.\n\n**Test.** Insert `capacity + 1` keys, assert the least-recently used key is gone, then touch a key and assert it survives the next eviction. Randomised operations with a reference `OrderedDict` are better than hand-picked cases.\n\n**Trading use.** Reference-data caches, instrument lookup, session state, memoised curve prices.\n\n## 3. Union-find (disjoint sets)\n\n**Invariant.** `find(x) == find(y)` iff `x` and `y` are in the same set; the parent graph is a forest; path compression never changes the root identity.\n\n**Failure mode.** Union by rank without updating the root's size, or path compression during an iteration that assumes stable parents.\n\n**Test.** Random unions and finds against a naive set-of-sets reference. Check that the number of components decreases by exactly one per successful union.\n\n**Trading use.** Corporate-action identity mapping, clearing-member netting groups, connected-component analysis of counterparty networks, clustering.\n\n## 4. Segment tree / Fenwick tree\n\n**Invariant.** Each node stores the associative aggregate of its range; `query(l, r)` combines exactly the nodes covering `[l, r)`; point updates touch only the path to the root.\n\n**Failure mode.** Mixing inclusive and exclusive bounds; building a Fenwick tree with `i += i & -i` but querying with `i -= i & -i` on the wrong index; non-invertible aggregates used with a prefix-difference query.\n\n**Test.** Random point updates and range queries against an O(n) reference, including empty ranges and the full range. For Fenwick, test every index boundary.\n\n**Trading use.** Rolling volume, P&L histograms, order-book depth aggregation, variance swaps on tick data, risk limits by bucket.\n\n## 5. Heap / top-k / order statistics\n\n**Invariant.** A min-heap's parent is no greater than its children; a top-k structure contains exactly the `k` largest (or smallest) elements seen; the heap size never exceeds the bound.\n\n**Failure mode.** Using a max-heap for a k-largest problem and evicting the wrong element; forgetting to deduplicate keys; allowing the heap to grow to O(n) in a latency-sensitive path.\n\n**Test.** Stream random values, compare the top-k set with a sorted reference after every insert; test `k = 1`, `k = n`, and duplicate values.\n\n**Trading use.** Best bid/offer ladders, top-of-book caches, largest-exposure reports, latency percentile sketches (with a bounded heap), scheduler priority queues.\n\n## 6. Reservoir sampling\n\n**Invariant.** After `n` items, every item has probability `k / n` of being in the sample of size `k`; the sample size is exactly `min(k, n)`.\n\n**Failure mode.** Using `rand() % n` with a biased or low-entropy generator; materialising the stream; reseeding per item.\n\n**Test.** Run 100,000 trials on a small stream and check inclusion frequencies within a statistical tolerance; verify determinism under a fixed seed.\n\n**Trading use.** Sampling ticks for debugging without bias, auditing a random subset of orders, building retention samples from a firehose.\n\n## 7. Count-Min Sketch and heavy hitters\n\n**Invariant.** The estimated count is never below the true count (with non-negative updates); the error is bounded by `epsilon * N` with probability `1 - delta`; the width and depth match the configured error.\n\n**Failure mode.** Using signed updates without a conservative-update rule; hashing with a weak or non-independent family; treating the estimate as exact.\n\n**Test.** Compare estimates with exact counts on a known stream; assert the no-underestimate property; measure the empirical error distribution.\n\n**Trading use.** Heavy-hitter detection in order flow, per-client message rates, symbol-frequency monitoring, cache admission.\n\n## 8. Bloom filter\n\n**Invariant.** No false negatives for inserted items; the false-positive rate is approximately `(1 - e^(-kn/m))^k`; the bit array is never cleared implicitly.\n\n**Failure mode.** Using the filter as an authority (treating \"maybe\" as \"yes\"), or sizing it for the wrong cardinality so the false-positive rate collapses.\n\n**Test.** Insert a known set, query all inserted items (must be true), then query a disjoint set and compare the observed false-positive rate with the formula.\n\n**Trading use.** Avoiding disk lookups for known order IDs, duplicate-message suppression, pre-filtering symbol universes. Never use it to authorise a trade.\n\n## 9. Consistent hashing / rendezvous hashing\n\n**Invariant.** Adding or removing one node remaps only `~1/N` of keys; every key maps to exactly one live node; the mapping is deterministic given the node set.\n\n**Failure mode.** Hashing `key % N` and calling it consistent; failing to handle node-set changes during a rebalance; two clients disagreeing on the node set.\n\n**Test.** Add and remove nodes, measure the fraction of keys remapped; assert determinism across insertion orders for rendezvous hashing.\n\n**Trading use.** Sharding instruments across gateways, assigning symbols to research workers, partitioning a replay across cores.\n\n## 10. Token bucket / rate limiter\n\n**Invariant.** The number of admitted operations in any interval never exceeds the configured rate plus burst; tokens are non-negative; time is monotonic.\n\n**Failure mode.** Using wall-clock time that can jump backwards; refilling with floating-point drift; allowing a burst to exceed the exchange throttle.\n\n**Test.** Simulate a monotonic clock, admit a burst, then assert the long-run rate converges to the configured rate; test clock jumps explicitly.\n\n**Trading use.** Exchange message throttles, order-entry rate limits, API quotas, log-volume control.\n\n## 11. State machine with an explicit transition table\n\n**Invariant.** Every state has a defined set of legal events; an illegal event leaves state unchanged and returns a typed error; terminal states have no outgoing transitions.\n\n**Failure mode.** A chain of `if` statements that permits impossible transitions (filled → pending, cancelled → acknowledged); retries that replay a non-idempotent transition.\n\n**Test.** Enumerate every `(state, event)` pair and assert the table's result or rejection. Property-test random event sequences and assert the state is always in the declared set.\n\n**Trading use.** Order lifecycle (`pending_new → new → partially_filled → filled/cancelled/rejected`), FIX session state, clearing and settlement, incident command.\n\n## 12. Idempotent command handler\n\n**Invariant.** Applying the same command with the same idempotency key more than once has the same effect as applying it once; the key is stored with the result.\n\n**Failure mode.** Retrying after a timeout without checking whether the first attempt committed; using a client-generated key that changes on retry; storing the key after the side effect instead of atomically with it.\n\n**Test.** Send the same command twice, including a crash between the side effect and the acknowledgement, and assert one effect and the same response.\n\n**Trading use.** Order submission, cancels, transfers, post-trade allocations, update application.\n\n## 13. Snapshot plus delta with sequence numbers\n\n**Invariant.** Applying deltas in sequence to a snapshot reproduces the live state; a gap is detected before the state is used; replay from any snapshot plus the retained delta log is deterministic.\n\n**Failure mode.** Applying a delta out of order; using a snapshot older than the retained log; resetting the sequence on reconnect without a new snapshot.\n\n**Test.** Build a random event stream, take snapshots at arbitrary points, inject duplicates, gaps and reordering, and assert detection and recovery. Compare the reconstructed state with the direct application byte-for-byte.\n\n**Trading use.** Market-data feeds, order-book replication, configuration management, event-sourced P&L, update bundles.\n\n## 14. Backpressure with bounded queues\n\n**Invariant.** When a downstream stage is slow, the system either blocks, drops with a counted policy, or sheds load; memory does not grow without bound; the chosen policy is visible in metrics.\n\n**Failure mode.** An unbounded queue that hides a slow consumer until the process is killed; dropping messages silently; blocking the market-data thread on a logging call.\n\n**Test.** Inject a slow consumer, assert queue depth is bounded, and assert the drop/block counter matches the number of affected messages.\n\n**Trading use.** Feed handlers, strategy-to-order-gateway paths, logging, metrics, replay.\n\n## 15. Deterministic scheduler / timer wheel\n\n**Invariant.** A timer fires at or after its deadline, never before; cancelled timers do not fire; the ordering of equal deadlines is deterministic.\n\n**Failure mode.** Using wall-clock time for deadlines; firing early because of a rounding error; cancelling by value and removing the wrong entry.\n\n**Test.** A fake clock advances in irregular steps, including backwards jumps; assert exact firing order and that cancelled timers never fire.\n\n**Trading use.** TWAP/VWAP slices, auction timers, heartbeat timeouts, retry backoff, strategy cool-downs.\n\n## 16. Append-only log with checksums\n\n**Invariant.** A record is visible only after its length and checksum are durable; replay stops at the first corrupt record and reports the offset; the log is never modified in place.\n\n**Failure mode.** Writing the payload before the header; treating a short read as a valid record; silently skipping corruption.\n\n**Test.** Truncate a log at every byte offset and assert the recovery result is either the last complete record or a precise error. Flip one bit and assert detection.\n\n**Trading use.** Order and fill logs, audit trails, event sourcing, replay, post-mortem evidence.\n\n## 17. Two-phase commit / prepare-commit\n\n**Invariant.** A transaction is either committed by all participants or by none; a participant can recover its decision after a crash; the coordinator's decision is durable before it is sent.\n\n**Failure mode.** Committing locally before the coordinator's decision is durable; retrying a prepare without idempotency; a participant that forgets its vote.\n\n**Test.** Inject a crash at each step (before prepare, after prepare, after commit decision, after local commit) and assert the recovered state is consistent.\n\n**Trading use.** Cross-venue orders, clearing, allocations, ledger transfers.\n\n## 18. Two-key / four-eyes control\n\n**Invariant.** A sensitive action requires two distinct authenticated principals; the same principal cannot satisfy both approvals; the approval is bound to the exact action payload.\n\n**Failure mode.** Comparing display names instead of identity; allowing the requester to approve their own request; approving a hash that does not cover all fields.\n\n**Test.** Attempt self-approval, replay an approval with a modified payload, and approve with an expired credential; all must fail.\n\n**Trading use.** Kill switch, large orders, limit changes, model deployment, payment release.\n\n## 19. Circuit breaker\n\n**Invariant.** After a configured number of failures, the breaker opens for a cool-down; while open, calls fail fast; half-open admits a bounded probe; a successful probe closes it.\n\n**Failure mode.** Counting failures per call rather than per dependency; resetting the counter on every success so a flapping dependency never trips; opening without a metric.\n\n**Test.** A fake dependency fails `N` times, then succeeds; assert the state sequence and the number of calls actually made.\n\n**Trading use.** Venue gateways, market-data connections, reference-data services, external risk checks.\n\n## 20. Bulkhead / resource isolation\n\n**Invariant.** A failure in one pool cannot exhaust the resources of another; each pool has its own queue, thread or connection budget; saturation is measured per pool.\n\n**Failure mode.** One shared thread pool for market data, orders and logging; one slow venue starving all others.\n\n**Test.** Saturate one pool and assert the latency and error rate of the others stay within budget.\n\n**Trading use.** Per-venue gateways, per-strategy risk, per-tenant research jobs.\n\n## 21. Golden-master / approval test\n\n**Invariant.** A deterministic input produces a byte-identical output; an intentional change updates the golden file in the same commit as the code and the explanation.\n\n**Failure mode.** Regenerating golden files automatically in CI so a regression becomes the new truth; timestamping outputs so they are never identical.\n\n**Test.** Run the same tape twice and compare hashes; run on two platforms and compare canonical output.\n\n**Trading use.** Matching-engine replay, pricing, curve construction, fee calculation, report generation.\n\n## 22. Property-based invariant test\n\n**Invariant.** For all generated inputs in the domain, the invariant holds; the generator covers boundary cases and adversarial shapes; a failure is shrunk to a minimal example.\n\n**Failure mode.** Testing only hand-picked examples; a generator that never produces duplicates, empty sets or crossing prices; a flaky random seed.\n\n**Test.** Generate 10,000 random books, apply random events, and assert conservation, no crossed book and priority. Shrink any failure.\n\n**Trading use.** Order book, risk engine, P&L attribution, curve bootstrapper, protocol parser.\n\n## How to use this in an interview\n\nWhen you get a coding problem, say the pattern and the invariant before writing code:\n\n> \"This is a bounded FIFO with one producer and one consumer. The invariant is that `tail` is published only after the slot is written, and the queue never overwrites unread data. I'll test FIFO order, full/empty boundaries, and a single-producer/single-consumer race under TSan.\"\n\nThen implement the smallest correct version, test the invariant, and only then optimise. The interviewer learns more from a correct invariant than from a clever data structure.\n\n## Mapping to the projects\n\n| Pattern | Project | Where |\n|---|---|---|\n| Price-time priority, quantity conservation | P01 | `orderbook/engine.py`, `cpp/src/engine.cpp` |\n| Snapshot plus delta, checksum replay | P01 | tape replay, FNV-1a checksum |\n| Purged walk-forward, multiple testing | P02 | `validation/splits.py`, `multiple_testing.py` |\n| Curve bootstrap, key-rate partition of unity | P03 | `fixedincome/curve.py`, `risk.py` |\n| Triangular arbitrage, cost-aware edge | P04 | `fxcm/fx.py` |\n| TWAP/VWAP/POV, implementation shortfall | P05 | `execution/` |\n| PDE/Monte Carlo convergence | P06 | `pricing/` |\n| FIX session, gap recovery | P07 | planned |\n| Exposure simulation, margin sequence | P08 | planned |\n| Purged ML, drift monitor | P09 | planned |\n| Kill switch, failover, post-mortem | P10 | planned |\n\n## Exercises\n\n1. Implement a single-producer/single-consumer ring buffer in C++23 with `std::atomic` and a release/acquire pair. Prove the memory ordering with a litmus test or TSan.\n2. Add an idempotency key to the P01 `add` command. Replay a tape with a duplicated submission and show one effect.\n3. Replace P01's ordered price list with a Fenwick tree over a bounded tick range. Keep the replay output identical.\n4. Write a property test that generates random modifies and asserts that a same-price decrease keeps priority and a price change loses it.\n5. Build a token bucket that survives a wall-clock jump backwards. Test it with a fake clock.\n6. Take the P02 evidence log and make append idempotent under a crash between the file write and the fsync. Explain the remaining failure window.\n\n## Further reading\n\n- M01 module page for the full topic list and invariants.\n- M13 for memory, I/O, allocators, CPU topology and measurement.\n- M14 for Rust and C++23 mechanics.\n- P01 and P02 source and runbooks for worked examples.\n"
+   },
+   {
+    "slug": "data-pipeline-contracts",
+    "title": "Data pipeline contracts: from tape to trusted bar",
+    "path": "curriculum/deep-dives/data-pipeline-contracts.md",
+    "markdown": "# Data pipeline contracts: from tape to trusted bar\n\nA price history is not a fact. It is a set of decisions about which messages\nwere real, which were duplicates, when they became knowable, what was done with\nthe late ones and which version of the code transformed them. A research result\ninherits every one of those decisions.\n\nThis deep dive is the reference for M18 and P11. It covers the contracts that\nmake a market-data pipeline auditable, the failure modes that survive unit\ntests, and the questions to ask before trusting a bar.\n\n## The pipeline is a sequence of contracts\n\nEvery stage promises something to the next stage:\n\n| Stage | Promise |\n|---|---|\n| Transport adapter | Bytes are complete, checksummed and attributed to a source. |\n| Parser | The row is either a typed record or a typed rejection. |\n| Validator | Domain rules are applied with an explicit policy. |\n| Deduplicator | Identity and conflict rules are deterministic. |\n| Event-time operator | Ordering and lateness are defined against a watermark. |\n| Aggregator | Outputs reconcile exactly to accepted inputs. |\n| Writer | The snapshot is immutable and fingerprinted. |\n| Catalogue | Consumers can find the snapshot, its schema and its lineage. |\n\nA break anywhere becomes a silent lie downstream. The most expensive data bugs\nare not crashes; they are plausible numbers produced from a violated contract.\n\n## Contract one: schema and units\n\nWrite the schema down before writing the parser. At minimum: field name, type,\nunit, nullability, allowed range and owner. Prices in integer ten-thousandths\nand quantities in integer units make cross-language determinism possible. A\nfloating-point price invites two languages, two rounding modes and two answers.\n\nRules that pay for themselves:\n\n- Reject quoted commas unless the parser explicitly supports quoting.\n- Reject empty required fields instead of defaulting them.\n- Reject a leading `+`, whitespace and thousands separators in integers.\n- Keep event time in UTC milliseconds; local time belongs to presentation.\n- State whether a missing value means zero, unknown or unavailable.\n- Version the schema and reject incompatible changes before ingestion.\n\nSilent coercion is the enemy. A parser that turns `\"abc\"` into zero has not\nparsed anything; it has invented a trade.\n\n## Contract two: identity and duplicates\n\nAn event id is only unique inside a source. The durable key is usually\n`(source, event_id)` or `(venue, session, sequence)`. Define it explicitly.\n\nThere are two duplicate classes:\n\n- **Exact duplicate.** Same key and same payload. Safe to drop, but count it.\n- **Conflicting duplicate.** Same key, different payload. Never choose silently.\n  Quarantine it, alert, and reconcile against the venue or the raw transport log.\n\nDeduplication needs a window. An unbounded set of every id ever seen is a memory\nleak; a one-minute window will miss a replay from yesterday. The window is a\npolicy decision tied to the maximum retransmission horizon of the source.\n\nIdempotency is the write-side counterpart. A retry after a timeout must not\ndouble-count. Store the idempotency key atomically with the effect, not after it.\n\"Exactly once\" is usually \"effectively once\": at-least-once delivery plus an\nidempotent sink plus a reconciliation job.\n\n## Contract three: time\n\nThree clocks matter and they are not interchangeable:\n\n- **Event time** is when the exchange says the event happened.\n- **Ingest time** is when the collector received it.\n- **Processing time** is when the pipeline handled it.\n\nA watermark is a claim that no event older than a threshold is expected. It is\nnot a wall-clock time and it is not a guarantee. Late data still arrives. The\npolicy must say whether a late row is dropped, quarantined, or used to revise a\npublished bar. Revision is the most dangerous option because it changes history;\nif you choose it, version the output and notify consumers.\n\nDeterminism requires sorting by `(event_time, event_id)`, not by arrival order,\nthread completion order or hash iteration order. The same tape must produce the\nsame bytes on a laptop, a CI runner and a replay cluster. Wall-clock timestamps\ninside the output destroy that property.\n\n## Contract four: quarantine instead of deletion\n\nA rejected row is evidence. Keep the original line number, the raw key and a\nmachine-readable reason. Quarantine is not a graveyard; it is a work queue.\n\nUseful reason codes are stable and specific:\n\n```text\nMALFORMED_ROW\nBAD_EVENT_ID\nDUPLICATE\nDUPLICATE_CONFLICT\nBAD_TIMESTAMP\nEVENT_AFTER_INGEST\nUNKNOWN_SYMBOL\nBAD_PRICE\nBAD_QTY\nBAD_SIDE\nBAD_VENUE\nLATE_EVENT\n```\n\nTwo metrics follow immediately: rejection rate by reason, and time-to-empty for\nthe quarantine queue. A pipeline that quarantines 30% of a feed is not healthy\njust because it did not crash.\n\nRow conservation is the first invariant: every input row is accepted or\nquarantined. If those totals do not reconcile, a row disappeared and no\ndownstream number can be trusted.\n\n## Contract five: bars are derived, not observed\n\nA one-minute bar is an aggregation with a versioned definition. State:\n\n- the bar size and alignment (UTC epoch milliseconds, not local midnight);\n- whether it uses trades, quotes or midpoints;\n- how open, high, low and close are selected when events share a timestamp;\n- the VWAP rounding rule and the notional unit;\n- how empty minutes are represented (omitted, forward-filled or null);\n- how sessions, holidays and daylight-saving transitions are handled.\n\nBar invariants are cheap and catch expensive bugs:\n\n- volume equals the sum of accepted tick quantities;\n- trade count equals the number of accepted ticks;\n- `low <= min(open, close) <= max(open, close) <= high`;\n- VWAP equals rounded notional divided by volume;\n- every bar start is aligned to the configured size.\n\nPoint-in-time correctness is a separate contract. A join must use the time a\nfield became available, not the period it describes. A restated GDP number and\na revised earnings estimate are different facts from their first prints. A\nfeature that uses the later value is a time machine, and the backtest will love\nit.\n\n## Contract six: storage and snapshots\n\nThe research layer should read immutable snapshots, not a mutable table that\nchanges under a running experiment. Each snapshot needs a manifest with:\n\n- dataset name and schema version;\n- row counts by partition and by quarantine reason;\n- content hashes of the canonical files;\n- the code revision and configuration that produced it;\n- the input snapshot or transport offset it came from;\n- the creation time of the snapshot, not of the rows.\n\nColumnar formats such as Parquet and Arrow are the default for research because\nthey scan cheaply and preserve types. Partition by date first, then symbol or\nvenue only when the query pattern justifies it. Small files are a tax: compact\nthem, but never rewrite history in place without a new snapshot id.\n\nTable formats add ACID commits and time travel. They do not remove the need for\nlineage. A transaction that commits garbage is still a transaction.\n\n## Contract seven: orchestration and failure\n\nA scheduled task is not a pipeline. A pipeline has dependencies, idempotency,\nretries, alerting and a documented recovery path. Backfills overlap with live\ntraffic, so the write path must be able to absorb a re-run of last Tuesday\nwithout duplicating it.\n\nDesign for these failures:\n\n- a poison message that crashes every retry;\n- a partial write between two sinks;\n- a schema change deployed by the producer at 02:00;\n- a clock jump or a daylight-saving boundary;\n- a partition that arrives six hours late;\n- a corrupt file that passes the checksum because the checksum was computed\n  after corruption;\n- a downstream consumer that reads the directory while it is being written.\n\nThe safe pattern is write-new, verify, then atomically publish a pointer. Never\nlet consumers watch a half-written directory. Fail closed: if the new snapshot\nfails its invariants, keep serving the last verified snapshot and page a human.\n\n## Contract eight: lineage and governance\n\nLineage answers three questions: where did this number come from, what else is\naffected if it is wrong, and who is allowed to use it. Column-level lineage is\nmore useful than dataset-level lineage because it identifies the exact feature\nand report that inherited a bad field.\n\nGovernance is part of engineering:\n\n- record the licence and permitted use of every external dataset;\n- keep personal or confidential fields out of research copies;\n- enforce retention and deletion, including backups and caches;\n- log who read or exported a restricted dataset;\n- preserve evidence for audits and incidents;\n- treat vendor SLA breaches as data-quality incidents with an owner.\n\nA dataset without a licence is not free; it is a liability with a download\nbutton.\n\n## A minimal production checklist\n\nBefore a dataset is used for research, answer yes to all of these:\n\n- [ ] The schema, units and null semantics are written down and versioned.\n- [ ] Every input row is accepted or quarantined with a reason.\n- [ ] Identity and duplicate policy are explicit and tested.\n- [ ] Event, ingest and processing time are separate.\n- [ ] The watermark and late-data policy are declared.\n- [ ] Ordering is deterministic and independent of thread or hash order.\n- [ ] Bars reconcile exactly to accepted ticks.\n- [ ] The snapshot is immutable and has a manifest with hashes.\n- [ ] A re-run or backfill is idempotent.\n- [ ] Point-in-time joins use availability time.\n- [ ] The code revision and config are recorded with the data.\n- [ ] A failed run leaves consumers on the last verified snapshot.\n- [ ] Licence, retention and access rules are recorded.\n\nIf any box is unchecked, the correct status is \"unknown\", not \"probably fine\".\n\n## How this appears in an interview\n\nData-engineering interview questions are usually invariant questions in\ndisguise. When asked how to ingest a feed, say the contract before the tool:\n\n> \"I would land the raw bytes immutably, parse into a typed record, key it by\n> source and event id, validate units and ranges, and quarantine rejects with a\n> reason. I would sort by event time and id, define a watermark and a late-data\n> policy, and publish an immutable snapshot with counts and hashes. The runner\n> would be idempotent, so a retry cannot double-count. The first tests are row\n> conservation, duplicate conflict handling, late-event policy and bar\n> reconciliation.\"\n\nThat answer demonstrates more production judgment than a list of vendor logos.\n\n## Mapping to the projects\n\n| Contract | Where it is exercised |\n|---|---|\n| Strict schema and integer units | P11 `python/datapipe/pipeline.py`, `cpp/src/pipeline.cpp` |\n| Duplicate and conflict policy | P11 cases 02 and 04, both test suites |\n| Watermark and late data | P11 case 03 and the generated tape |\n| Quarantine with reasons | P11 `quarantine.csv` and report totals |\n| Deterministic ordering | P11 canonical bundle and FNV-1a fingerprint |\n| Bar reconciliation | P11 invariants and Python/C++ tests |\n| Immutable manifest | P11 `manifest.json` with section hashes |\n| Replay determinism | P01 order-book tape and P11 bundle comparison |\n| Point-in-time correctness | M12 and P02 validation harness |\n| Incident response | P10 reliability drills |\n\n## Exercises\n\n1. Add a `source` column and change identity to `(source, event_id)`. Add a case\n   where the same id from two sources is legitimate and must not be deduplicated.\n2. Add a second late-data policy that revises a published bar. Version the bar\n   and show which downstream manifest changes.\n3. Replace FNV-1a with SHA-256 and prove the manifest still matches the files.\n4. Add a partition key and write one file per `(symbol, date)`. Make the merge\n   deterministic regardless of file discovery order.\n5. Inject a schema change mid-tape and reject it before ingestion with a\n   versioned error rather than a column shift.\n6. Build a tiny orchestration DAG that runs the Python and C++ pipelines, diffs\n   their bundles and publishes only on a match.\n7. Add a point-in-time feature join and a deliberately leaky join, then show the\n   backtest improvement that the leak creates.\n\n## Further reading\n\n- M18 for the full topic list and invariants.\n- P11 README and RUNBOOK for the runnable reference.\n- P02 for the validation gate that consumes the pipeline's snapshots.\n- P07 for protocol-level replay and gap recovery.\n- P10 for incident command when a feed or a snapshot is wrong.\n"
    },
    {
     "slug": "validation-gate",
@@ -7428,6 +7629,95 @@
    "href": "#/curriculum/m17-psychology#review-and-calibration"
   },
   {
+   "kind": "module",
+   "id": "m18-data-engineering",
+   "title": "M18 · Market data engineering and lineage",
+   "kicker": "Curriculum · Foundations",
+   "heading": "",
+   "text": "Research is only as good as the tape it stands on. A backtest inherits every duplicate, late event, silent schema change and timezone mistake in its input. This module treats ingestion, validation, storage, orchestration and lineage as part of the hypothesis, not as plumbing that someone else owns. Implement P11: a deterministic tick pipeline in Python and C++23 with identical golden bundles, explicit quarantine reasons, integer OHLCV bars and a manifest that proves row conservation and reproducibility. A price series is a claim about what was knowable and when. Data engineering is how that claim becomes auditable; without it, alpha is usually a timestamp bug with a good story. Batch, micro-batch and streaming ingestion FIX, ITCH, OUCH and PCAP adapters Message buses and durable queues At-least-once, at-most-once and effectively-once delivery Backpressure and bounded buffers Compression and checksum verification Schema registry and wire-format versioning Clock synchronisation and timestamp sources Raw landing zone and immutable bronze layer Replay from the original transport log Explicit column types, units and null semantics Integer prices and fixed-point quantities Strict parsing versus silent coercion Range, monotonicity and referential checks Row conservation as a first-class invariant Fail-closed versus fail-open policy Quarantine tables with line numbers and reasons Data contracts between producers and consumers Schema evolution and compatibility modes Synthetic cases for every rejection reason Natural keys versus surrogate event identifiers Exact duplicates versus conflicting duplicates Deduplication windows and retained history Idempotent writes and upserts Idempotency keys and exactly-once boundaries Transaction boundaries across sinks Retry storms and poison messages Dead-letter queues and manual replay Backfill overlap with live traffic Reconciliation after a partial write Event time versus ingest time versus processing time Allowed lateness and watermark advancement Out-of-order arrivals and deterministic sorting Session, tumbling and sliding windows Late-data policy: drop, quarantine or revise Deterministic replay of a historical tape Clock skew between venue and collector Time-zone and daylight-saving boundaries Exchange calendars and trading sessions Reprocessing with the original event timestamps Parquet, Arrow and column-oriented scans Partitioning by date, symbol and venue Small-file compaction and retention Immutable snapshots and time travel ACID table formats and transactional commits Catalogues and dataset registries Hot, warm and cold storage tiers Row-group statistics and predicate pushdown Sort order and compression trade-offs Local-first caches and offline research DAGs, dependencies and idempotent tasks Scheduling, retries and exponential backoff Backfills, re-runs and late-arriving partitions Service-level objectives and freshness budgets Alerting on quality, freshness and volume Runbooks and on-call ownership Blue/green and shadow pipelines Cost and capacity monitoring Disaster recovery and restore drills Kill switch for a corrupt downstream feed Completeness, uniqueness, validity and timeliness Volume, distribution and freshness anomalies Column-level lineage and impact analysis Dataset fingerprints and manifests Code revision, environment and seed capture Data licences and redistribution limits Personal data and permitted-use boundaries Retention, deletion and legal hold Access control and audit trails Blameless data-incident post-mortems Time, tick, volume and dollar bars Trade bars versus quote bars OHLCV, VWAP and notional reconciliation Corporate actions and price adjustment Availability time versus period time Point-in-time joins and as-of semantics Survivorship-free universes Feature stores and training-serving skew Leakage audits for derived features Bar construction as a versioned contract Every input row is accepted or quarantined with a reason; input equals accepted plus quarantined. A record is identified by source and event id, and the duplicate policy is explicit and tested. Accepted events are ordered by event time and then event id, never by hash iteration order. Event time, ingest time and processing time are separate; lateness is measured against a declared watermark. Every published output is an immutable snapshot with counts, hashes and the code revision that produced it. A retry or backfill is idempotent and cannot double-count volume, notional or trades. Bar volume and notional reconcile exactly to the accepted ticks that built them. A point-in-time join uses availability time; no future row can enter a feature or a label. Schema changes are versioned and rejected before ingestion, never coerced silently. A pipeline failure fails closed and leaves downstream consumers on the last verified snapshot.",
+   "href": "#/curriculum/m18-data-engineering"
+  },
+  {
+   "kind": "module-group",
+   "id": "m18-data-engineering",
+   "anchor": "ingestion-and-transport",
+   "title": "Ingestion and transport",
+   "kicker": "Market data engineering and lineage",
+   "heading": "Ingestion and transport",
+   "text": "Batch, micro-batch and streaming ingestion FIX, ITCH, OUCH and PCAP adapters Message buses and durable queues At-least-once, at-most-once and effectively-once delivery Backpressure and bounded buffers Compression and checksum verification Schema registry and wire-format versioning Clock synchronisation and timestamp sources Raw landing zone and immutable bronze layer Replay from the original transport log",
+   "href": "#/curriculum/m18-data-engineering#ingestion-and-transport"
+  },
+  {
+   "kind": "module-group",
+   "id": "m18-data-engineering",
+   "anchor": "contracts-and-validation",
+   "title": "Contracts and validation",
+   "kicker": "Market data engineering and lineage",
+   "heading": "Contracts and validation",
+   "text": "Explicit column types, units and null semantics Integer prices and fixed-point quantities Strict parsing versus silent coercion Range, monotonicity and referential checks Row conservation as a first-class invariant Fail-closed versus fail-open policy Quarantine tables with line numbers and reasons Data contracts between producers and consumers Schema evolution and compatibility modes Synthetic cases for every rejection reason",
+   "href": "#/curriculum/m18-data-engineering#contracts-and-validation"
+  },
+  {
+   "kind": "module-group",
+   "id": "m18-data-engineering",
+   "anchor": "identity-duplicates-and-idempotency",
+   "title": "Identity, duplicates and idempotency",
+   "kicker": "Market data engineering and lineage",
+   "heading": "Identity, duplicates and idempotency",
+   "text": "Natural keys versus surrogate event identifiers Exact duplicates versus conflicting duplicates Deduplication windows and retained history Idempotent writes and upserts Idempotency keys and exactly-once boundaries Transaction boundaries across sinks Retry storms and poison messages Dead-letter queues and manual replay Backfill overlap with live traffic Reconciliation after a partial write",
+   "href": "#/curriculum/m18-data-engineering#identity-duplicates-and-idempotency"
+  },
+  {
+   "kind": "module-group",
+   "id": "m18-data-engineering",
+   "anchor": "event-time-watermarks-and-replay",
+   "title": "Event time, watermarks and replay",
+   "kicker": "Market data engineering and lineage",
+   "heading": "Event time, watermarks and replay",
+   "text": "Event time versus ingest time versus processing time Allowed lateness and watermark advancement Out-of-order arrivals and deterministic sorting Session, tumbling and sliding windows Late-data policy: drop, quarantine or revise Deterministic replay of a historical tape Clock skew between venue and collector Time-zone and daylight-saving boundaries Exchange calendars and trading sessions Reprocessing with the original event timestamps",
+   "href": "#/curriculum/m18-data-engineering#event-time-watermarks-and-replay"
+  },
+  {
+   "kind": "module-group",
+   "id": "m18-data-engineering",
+   "anchor": "storage-layout-and-table-formats",
+   "title": "Storage, layout and table formats",
+   "kicker": "Market data engineering and lineage",
+   "heading": "Storage, layout and table formats",
+   "text": "Parquet, Arrow and column-oriented scans Partitioning by date, symbol and venue Small-file compaction and retention Immutable snapshots and time travel ACID table formats and transactional commits Catalogues and dataset registries Hot, warm and cold storage tiers Row-group statistics and predicate pushdown Sort order and compression trade-offs Local-first caches and offline research",
+   "href": "#/curriculum/m18-data-engineering#storage-layout-and-table-formats"
+  },
+  {
+   "kind": "module-group",
+   "id": "m18-data-engineering",
+   "anchor": "orchestration-and-operations",
+   "title": "Orchestration and operations",
+   "kicker": "Market data engineering and lineage",
+   "heading": "Orchestration and operations",
+   "text": "DAGs, dependencies and idempotent tasks Scheduling, retries and exponential backoff Backfills, re-runs and late-arriving partitions Service-level objectives and freshness budgets Alerting on quality, freshness and volume Runbooks and on-call ownership Blue/green and shadow pipelines Cost and capacity monitoring Disaster recovery and restore drills Kill switch for a corrupt downstream feed",
+   "href": "#/curriculum/m18-data-engineering#orchestration-and-operations"
+  },
+  {
+   "kind": "module-group",
+   "id": "m18-data-engineering",
+   "anchor": "quality-lineage-and-governance",
+   "title": "Quality, lineage and governance",
+   "kicker": "Market data engineering and lineage",
+   "heading": "Quality, lineage and governance",
+   "text": "Completeness, uniqueness, validity and timeliness Volume, distribution and freshness anomalies Column-level lineage and impact analysis Dataset fingerprints and manifests Code revision, environment and seed capture Data licences and redistribution limits Personal data and permitted-use boundaries Retention, deletion and legal hold Access control and audit trails Blameless data-incident post-mortems",
+   "href": "#/curriculum/m18-data-engineering#quality-lineage-and-governance"
+  },
+  {
+   "kind": "module-group",
+   "id": "m18-data-engineering",
+   "anchor": "bars-features-and-point-in-time-correctness",
+   "title": "Bars, features and point-in-time correctness",
+   "kicker": "Market data engineering and lineage",
+   "heading": "Bars, features and point-in-time correctness",
+   "text": "Time, tick, volume and dollar bars Trade bars versus quote bars OHLCV, VWAP and notional reconciliation Corporate actions and price adjustment Availability time versus period time Point-in-time joins and as-of semantics Survivorship-free universes Feature stores and training-serving skew Leakage audits for derived features Bar construction as a versioned contract",
+   "href": "#/curriculum/m18-data-engineering#bars-features-and-point-in-time-correctness"
+  },
+  {
    "kind": "gate",
    "id": "gate-validation",
    "title": "Validation gate: before any model or ML",
@@ -7727,6 +8017,35 @@
    "href": "#/curriculum/project/P10?doc=runbook"
   },
   {
+   "kind": "project",
+   "id": "P11",
+   "title": "P11 · Deterministic market-data pipeline",
+   "kicker": "Project · implemented",
+   "heading": "",
+   "text": "A Python reference and a C++23 writer that ingest the same tick tape, reject or quarantine every bad row with a reason, build integer one-minute bars and emit byte-identical bundles with an FNV-1a lineage manifest. Python and C++ produce byte-identical bundles for every shared case. Every input row is accepted or quarantined; totals reconcile after every run. Duplicate, late and invalid rows have explicit machine-readable reasons. Bar volume, notional, OHLC ordering and integer VWAP satisfy their invariants. The manifest fingerprints ticks, bars and quarantine and records the policy. A generated tape benchmarks the pipeline and re-runs produce the same fingerprint.",
+   "href": "#/curriculum/project/P11"
+  },
+  {
+   "kind": "project-doc",
+   "id": "P11",
+   "anchor": "readme",
+   "title": "P11 README",
+   "kicker": "Deterministic market-data pipeline",
+   "heading": "README",
+   "text": "P11 - Deterministic market-data pipeline A small production-shaped data pipeline implemented twice: a readable Python reference and a C++23 writer. Both consume the same tick tape, apply the same validation and lateness policy, build one-minute bars and emit the same bytes. The point is not to move CSV files. The point is to make the data path auditable: every input row is either accepted or quarantined with a reason, every output is deterministic, and the manifest fingerprints the exact files that downstream research will use. What is implemented Stage Python C++23 --- --- --- Strict CSV schema and integer parsing datapipe/pipeline.py cpp/src/pipeline.cpp Duplicate and conflicting-duplicate detection yes yes Event-time, ingest-time and clock-skew checks yes yes Late-data watermark and quarantine yes yes Deterministic sort by (event_time_ms, event_id) yes yes One-minute OHLCV and integer VWAP bars yes yes Quarantine with line number and reason yes yes FNV-1a manifest over outputs yes yes CLI bundle, run, verify, report, bench yes bundle, run, verify, bench Golden bundles and unit tests tests/test_p11_pipeline.py cpp/tests/test_pipeline.cpp Both writers use integer prices (price_e4, ten-thousandths) and integer quantities. No floating point appears in the output path, so the two languages cannot disagree about formatting or rounding. Quick start bundle prints the canonical text used by the golden tests: run writes the same content as separate files: ticks.csv, bars.csv, quarantine.csv, manifest.json and bundle.txt. C++23 build Or run the CLI directly: The C++ test binary compares every cases/*.csv bundle with expected/*.out. The Python test does the same. Matching both against the same golden files is the cross-language contract. Input contract Header: event_id: unique string; the first occurrence wins. event_time_ms: exchange event time, Unix milliseconds. ingest_time_ms: local receive time, Unix milliseconds. symbol: one of BTCUSD, ETHUSD, SOLUSD by default. price_e4: integer price in ten-thousandths; must be positive. qty: integer quantity; must be positive. side: B or S. venue: non-empty venue code. The parser is intentionally strict. Quoted commas, floating-point prices and implicit schemas are rejected rather than guessed. Policy Rule Behaviour --- --- Malformed row MALFORMED_ROW Empty event ID BAD_EVENT_ID Exact duplicate ID and payload DUPLICATE Same ID, different payload DUPLICATE_CONFLICT Unparseable or negative timestamp BAD_TIMESTAMP Event time more than 1,000 ms after ingest EVENT_AFTER_INGEST Symbol outside the configured universe UNKNOWN_SYMBOL Non-positive price BAD_PRICE Non-positive quantity BAD_QTY Side not B/S BAD_SIDE Empty venue BAD_VENUE Event older than max event time minus 5,000 ms LATE_EVENT Quarantine is not deletion. Every rejected row remains in quarantine.csv with its original line number and a machine-readable reason. A data-quality alert can be built from the reason counts without re-reading the raw feed. Output contract ticks.csv contains accepted ticks sorted by (event_time_ms, event_id). bars.csv contains one row per (symbol, bar_start_ms) with open, high, low, close, volume, notional, integer VWAP and trade count. manifest.json contains: the policy (bar_ms, lateness_ms, max_skew_ms, symbols); counts (input, accepted, quarantined, duplicates, bars); FNV-1a fingerprints of the three CSV payloads; the maximum accepted event time. FNV-1a is used because it is trivial to implement identically in both languages and adequate for detecting accidental drift. It is not a cryptographic signature. Production lineage should use SHA-256 or BLAKE3 from a maintained library and should sign the manifest. Invariants input_rows = accepted + quarantined. Accepted event IDs are unique. Accepted ticks are sorted by (event_time_ms, event_id). Bar volume equals accepted tick volume. Bar trade count equals accepted tick count. OHLC ordering holds and VWAP equals rounded notional / volume. Every bar start is aligned to the configured bar size. Re-running the same input produces the same fingerprint. The pipeline fails closed if an invariant is violated. Layout Limits and production upgrades The tape is CSV, not a real feed. A production adapter would ingest FIX, ITCH, PCAP or a message bus and preserve the same normalized contract. The watermark is based on the maximum event time seen, not on a distributed event-time system. For out-of-order streams, use a proper watermark and allowed-lateness operator with checkpointed state. FNV-1a is a drift detector, not a security primitive. The pipeline is single-process. The next step is partitioned parallel processing with a deterministic merge, then a replayable exactly-once sink. Schema evolution is deliberately out of scope. A production registry would version the header and reject incompatible changes before ingestion.",
+   "href": "#/curriculum/project/P11?doc=readme"
+  },
+  {
+   "kind": "project-doc",
+   "id": "P11",
+   "anchor": "runbook",
+   "title": "P11 RUNBOOK",
+   "kicker": "Deterministic market-data pipeline",
+   "heading": "RUNBOOK",
+   "text": "P11 runbook Setup, test, benchmark, profile, clean, reproduce, analyze, present and post-mortem for the deterministic data pipeline. Prerequisites Python 3.12+ (stdlib only). C++23 compiler, CMake 3.25+ and CTest for the second implementation. No network access is required. Setup For C++: The build directory is ignored by Git. Adjust the relative path if you build from the repository root. Test Python: C++: The two suites must agree on every expected/*.out bundle. A failure means the two implementations diverged or the golden output changed without a policy decision. Benchmark Use a generated tape rather than a toy case: Record rows, accepted/quarantined counts, median seconds and rows/second. Run three times. The Python number is a reference, not a target; the C++ number is the one to compare across commits. Profile Python: Most time should sit in parsing, duplicate lookup, sorting and bar updates. If report or Markdown code dominates, the benchmark is measuring the wrong path. C++: On Windows use Visual Studio's profiler or perf from the platform toolchain. Look for allocation in the row splitter and map lookups before optimizing. Clean Never hand-edit expected/*.out. Regenerate them only after a documented policy change, and review the diff line by line. Reproduce Run the report twice and compare hashes. The expected totals are: Metric Value --- ---: Cases 4 Input rows 32 Accepted ticks 18 Quarantined rows 14 Bars 9 If a count changes, identify whether the input, the policy or the code changed. \"Do not know yet\" is not an acceptable explanation for a data-count change. Analyze For each case, inspect: the quarantine reasons and the line numbers; the accepted tick ordering around late and out-of-order events; bar volume and trade-count reconciliation; the manifest fingerprint and max event time; duplicate rate and conflict rate as data-quality metrics. A useful exercise: add one new case with a time-zone or session boundary and explain why the pipeline does or does not need calendar-aware bars. The current contract is event-time UTC milliseconds; calendar logic belongs in a later stage, not in this tape parser. Present Deliver a five-minute explanation: The input contract and why prices are integers. The three failure classes: malformed, duplicate, late. How row conservation and bar reconciliation are proven. The manifest and why a fingerprint is part of lineage. What would change for a partitioned, exactly-once production pipeline. Show the same bundle from Python and C++ and point at the matching fingerprint. Post-mortem When a run fails, answer: Trigger: which input row or policy change surfaced the failure? Root cause: parser, duplicate policy, watermark, bar aggregation or manifest writing? Detection: which invariant or golden test caught it, and how quickly? Impact: which downstream bars or research results are invalid? Containment: quarantine the affected partition and freeze downstream use. Prevention: add a case, an invariant and a CI check, not just a patch. Owner and review date: who signs off on re-enabling the pipeline? A data pipeline post-mortem is blameless about people and ruthless about contracts. If a silent drop was possible, the contract was underspecified.",
+   "href": "#/curriculum/project/P11?doc=runbook"
+  },
+  {
    "kind": "deep-dive",
    "id": "01-coding-patterns-and-invariants",
    "title": "Coding patterns with invariants",
@@ -7997,6 +8316,155 @@
   },
   {
    "kind": "deep-dive",
+   "id": "data-pipeline-contracts",
+   "title": "Data pipeline contracts: from tape to trusted bar",
+   "kicker": "Curriculum · deep dive",
+   "heading": "",
+   "text": "Data pipeline contracts: from tape to trusted bar A price history is not a fact. It is a set of decisions about which messages were real, which were duplicates, when they became knowable, what was done with the late ones and which version of the code transformed them. A research result inherits every one of those decisions. This deep dive is the reference for M18 and P11. It covers the contracts that make a market-data pipeline auditable, the failure modes that survive unit tests, and the questions to ask before trusting a bar. The pipeline is a sequence of contracts Every stage promises something to the next stage: Stage Promise --- --- Transport adapter Bytes are complete, checksummed and attributed to a source. Parser The row is either a typed record or a typed rejection. Validator Domain rules are applied with an explicit policy. Deduplicator Identity and conflict rules are deterministic. Event-time operator Ordering and lateness are defined against a watermark. Aggregator Outputs reconcile exactly to accepted inputs. Writer The snapshot is immutable and fingerprinted. Catalogue Consumers can find the snapshot, its schema and its lineage. A break anywhere becomes a silent lie downstream. The most expensive data bugs are not crashes; they are plausible numbers produced from a violated contract. Contract one: schema and units Write the schema down before writing the parser. At minimum: field name, type, unit, nullability, allowed range and owner. Prices in integer ten-thousandths and quantities in integer units make cross-language determinism possible. A floating-point price invites two languages, two rounding modes and two answers. Rules that pay for themselves: Reject quoted commas unless the parser explicitly supports quoting. Reject empty required fields instead of defaulting them. Reject a leading +, whitespace and thousands separators in integers. Keep event time in UTC milliseconds; local time belongs to presentation. State whether a missing value means zero, unknown or unavailable. Version the schema and reject incompatible changes before ingestion. Silent coercion is the enemy. A parser that turns \"abc\" into zero has not parsed anything; it has invented a trade. Contract two: identity and duplicates An event id is only unique inside a source. The durable key is usually (source, event_id) or (venue, session, sequence). Define it explicitly. There are two duplicate classes: Exact duplicate. Same key and same payload. Safe to drop, but count it. Conflicting duplicate. Same key, different payload. Never choose silently. Quarantine it, alert, and reconcile against the venue or the raw transport log. Deduplication needs a window. An unbounded set of every id ever seen is a memory leak; a one-minute window will miss a replay from yesterday. The window is a policy decision tied to the maximum retransmission horizon of the source. Idempotency is the write-side counterpart. A retry after a timeout must not double-count. Store the idempotency key atomically with the effect, not after it. \"Exactly once\" is usually \"effectively once\": at-least-once delivery plus an idempotent sink plus a reconciliation job. Contract three: time Three clocks matter and they are not interchangeable: Event time is when the exchange says the event happened. Ingest time is when the collector received it. Processing time is when the pipeline handled it. A watermark is a claim that no event older than a threshold is expected. It is not a wall-clock time and it is not a guarantee. Late data still arrives. The policy must say whether a late row is dropped, quarantined, or used to revise a published bar. Revision is the most dangerous option because it changes history; if you choose it, version the output and notify consumers. Determinism requires sorting by (event_time, event_id), not by arrival order, thread completion order or hash iteration order. The same tape must produce the same bytes on a laptop, a CI runner and a replay cluster. Wall-clock timestamps inside the output destroy that property. Contract four: quarantine instead of deletion A rejected row is evidence. Keep the original line number, the raw key and a machine-readable reason. Quarantine is not a graveyard; it is a work queue. Useful reason codes are stable and specific: Two metrics follow immediately: rejection rate by reason, and time-to-empty for the quarantine queue. A pipeline that quarantines 30% of a feed is not healthy just because it did not crash. Row conservation is the first invariant: every input row is accepted or quarantined. If those totals do not reconcile, a row disappeared and no downstream number can be trusted. Contract five: bars are derived, not observed A one-minute bar is an aggregation with a versioned definition. State: the bar size and alignment (UTC epoch milliseconds, not local midnight); whether it uses trades, quotes or midpoints; how open, high, low and close are selected when events share a timestamp; the VWAP rounding rule and the notional unit; how empty minutes are represented (omitted, forward-filled or null); how sessions, holidays and daylight-saving transitions are handled. Bar invariants are cheap and catch expensive bugs: volume equals the sum of accepted tick quantities; trade count equals the number of accepted ticks; low <= min(open, close) <= max(open, close) <= high; VWAP equals rounded notional divided by volume; every bar start is aligned to the configured size. Point-in-time correctness is a separate contract. A join must use the time a field became available, not the period it describes. A restated GDP number and a revised earnings estimate are different facts from their first prints. A feature that uses the later value is a time machine, and the backtest will love it. Contract six: storage and snapshots The research layer should read immutable snapshots, not a mutable table that changes under a running experiment. Each snapshot needs a manifest with: dataset name and schema version; row counts by partition and by quarantine reason; content hashes of the canonical files; the code revision and configuration that produced it; the input snapshot or transport offset it came from; the creation time of the snapshot, not of the rows. Columnar formats such as Parquet and Arrow are the default for research because they scan cheaply and preserve types. Partition by date first, then symbol or venue only when the query pattern justifies it. Small files are a tax: compact them, but never rewrite history in place without a new snapshot id. Table formats add ACID commits and time travel. They do not remove the need for lineage. A transaction that commits garbage is still a transaction. Contract seven: orchestration and failure A scheduled task is not a pipeline. A pipeline has dependencies, idempotency, retries, alerting and a documented recovery path. Backfills overlap with live traffic, so the write path must be able to absorb a re-run of last Tuesday without duplicating it. Design for these failures: a poison message that crashes every retry; a partial write between two sinks; a schema change deployed by the producer at 02:00; a clock jump or a daylight-saving boundary; a partition that arrives six hours late; a corrupt file that passes the checksum because the checksum was computed after corruption; a downstream consumer that reads the directory while it is being written. The safe pattern is write-new, verify, then atomically publish a pointer. Never let consumers watch a half-written directory. Fail closed: if the new snapshot fails its invariants, keep serving the last verified snapshot and page a human. Contract eight: lineage and governance Lineage answers three questions: where did this number come from, what else is affected if it is wrong, and who is allowed to use it. Column-level lineage is more useful than dataset-level lineage because it identifies the exact feature and report that inherited a bad field. Governance is part of engineering: record the licence and permitted use of every external dataset; keep personal or confidential fields out of research copies; enforce retention and deletion, including backups and caches; log who read or exported a restricted dataset; preserve evidence for audits and incidents; treat vendor SLA breaches as data-quality incidents with an owner. A dataset without a licence is not free; it is a liability with a download button. A minimal production checklist Before a dataset is used for research, answer yes to all of these: [ ] The schema, units and null semantics are written down and versioned. [ ] Every input row is accepted or quarantined with a reason. [ ] Identity and duplicate policy are explicit and tested. [ ] Event, ingest and processing time are separate. [ ] The watermark and late-data policy are declared. [ ] Ordering is deterministic and independent of thread or hash order. [ ] Bars reconcile exactly to accepted ticks. [ ] The snapshot is immutable and has a manifest with hashes. [ ] A re-run or backfill is idempotent. [ ] Point-in-time joins use availability time. [ ] The code revision and config are recorded with the data. [ ] A failed run leaves consumers on the last verified snapshot. [ ] Licence, retention and access rules are recorded. If any box is unchecked, the correct status is \"unknown\", not \"probably fine\". How this appears in an interview Data-engineering interview questions are usually invariant questions in disguise. When asked how to ingest a feed, say the contract before the tool: \"I would land the raw bytes immutably, parse into a typed record, key it by source and event id, validate units and ranges, and quarantine rejects with a reason. I would sort by event time and id, define a watermark and a late-data policy, and publish an immutable snapshot with counts and hashes. The runner would be idempotent, so a retry cannot double-count. The first tests are row conservation, duplicate conflict handling, late-event policy and bar reconciliation.\" That answer demonstrates more production judgment than a list of vendor logos. Mapping to the projects Contract Where it is exercised --- --- Strict schema and integer units P11 python/datapipe/pipeline.py, cpp/src/pipeline.cpp Duplicate and conflict policy P11 cases 02 and 04, both test suites Watermark and late data P11 case 03 and the generated tape Quarantine with reasons P11 quarantine.csv and report totals Deterministic ordering P11 canonical bundle and FNV-1a fingerprint Bar reconciliation P11 invariants and Python/C++ tests Immutable manifest P11 manifest.json with section hashes Replay determinism P01 order-book tape and P11 bundle comparison Point-in-time correctness M12 and P02 validation harness Incident response P10 reliability drills Exercises Add a source column and change identity to (source, event_id). Add a case where the same id from two sources is legitimate and must not be deduplicated. Add a second late-data policy that revises a published bar. Version the bar and show which downstream manifest changes. Replace FNV-1a with SHA-256 and prove the manifest still matches the files. Add a partition key and write one file per (symbol, date). Make the merge deterministic regardless of file discovery order. Inject a schema change mid-tape and reject it before ingestion with a versioned error rather than a column shift. Build a tiny orchestration DAG that runs the Python and C++ pipelines, diffs their bundles and publishes only on a match. Add a point-in-time feature join and a deliberately leaky join, then show the backtest improvement that the leak creates. Further reading M18 for the full topic list and invariants. P11 README and RUNBOOK for the runnable reference. P02 for the validation gate that consumes the pipeline's snapshots. P07 for protocol-level replay and gap recovery. P10 for incident command when a feed or a snapshot is wrong.",
+   "href": "#/curriculum/deep-dive/data-pipeline-contracts"
+  },
+  {
+   "kind": "deep-dive-section",
+   "id": "data-pipeline-contracts",
+   "anchor": "the-pipeline-is-a-sequence-of-contracts",
+   "title": "The pipeline is a sequence of contracts",
+   "kicker": "Data pipeline contracts: from tape to trusted bar",
+   "heading": "The pipeline is a sequence of contracts",
+   "text": "Every stage promises something to the next stage: Stage Promise --- --- Transport adapter Bytes are complete, checksummed and attributed to a source. Parser The row is either a typed record or a typed rejection. Validator Domain rules are applied with an explicit policy. Deduplicator Identity and conflict rules are deterministic. Event-time operator Ordering and lateness are defined against a watermark. Aggregator Outputs reconcile exactly to accepted inputs. Writer The snapshot is immutable and fingerprinted. Catalogue Consumers can find the snapshot, its schema and its lineage. A break anywhere becomes a silent lie downstream. The most expensive data bugs are not crashes; they are plausible numbers produced from a violated contract.",
+   "href": "#/curriculum/deep-dive/data-pipeline-contracts#the-pipeline-is-a-sequence-of-contracts"
+  },
+  {
+   "kind": "deep-dive-section",
+   "id": "data-pipeline-contracts",
+   "anchor": "contract-one-schema-and-units",
+   "title": "Contract one: schema and units",
+   "kicker": "Data pipeline contracts: from tape to trusted bar",
+   "heading": "Contract one: schema and units",
+   "text": "Write the schema down before writing the parser. At minimum: field name, type, unit, nullability, allowed range and owner. Prices in integer ten-thousandths and quantities in integer units make cross-language determinism possible. A floating-point price invites two languages, two rounding modes and two answers. Rules that pay for themselves: Reject quoted commas unless the parser explicitly supports quoting. Reject empty required fields instead of defaulting them. Reject a leading +, whitespace and thousands separators in integers. Keep event time in UTC milliseconds; local time belongs to presentation. State whether a missing value means zero, unknown or unavailable. Version the schema and reject incompatible changes before ingestion. Silent coercion is the enemy. A parser that turns \"abc\" into zero has not parsed anything; it has invented a trade.",
+   "href": "#/curriculum/deep-dive/data-pipeline-contracts#contract-one-schema-and-units"
+  },
+  {
+   "kind": "deep-dive-section",
+   "id": "data-pipeline-contracts",
+   "anchor": "contract-two-identity-and-duplicates",
+   "title": "Contract two: identity and duplicates",
+   "kicker": "Data pipeline contracts: from tape to trusted bar",
+   "heading": "Contract two: identity and duplicates",
+   "text": "An event id is only unique inside a source. The durable key is usually (source, event_id) or (venue, session, sequence). Define it explicitly. There are two duplicate classes: Exact duplicate. Same key and same payload. Safe to drop, but count it. Conflicting duplicate. Same key, different payload. Never choose silently. Quarantine it, alert, and reconcile against the venue or the raw transport log. Deduplication needs a window. An unbounded set of every id ever seen is a memory leak; a one-minute window will miss a replay from yesterday. The window is a policy decision tied to the maximum retransmission horizon of the source. Idempotency is the write-side counterpart. A retry after a timeout must not double-count. Store the idempotency key atomically with the effect, not after it. \"Exactly once\" is usually \"effectively once\": at-least-once delivery plus an idempotent sink plus a reconciliation job.",
+   "href": "#/curriculum/deep-dive/data-pipeline-contracts#contract-two-identity-and-duplicates"
+  },
+  {
+   "kind": "deep-dive-section",
+   "id": "data-pipeline-contracts",
+   "anchor": "contract-three-time",
+   "title": "Contract three: time",
+   "kicker": "Data pipeline contracts: from tape to trusted bar",
+   "heading": "Contract three: time",
+   "text": "Three clocks matter and they are not interchangeable: Event time is when the exchange says the event happened. Ingest time is when the collector received it. Processing time is when the pipeline handled it. A watermark is a claim that no event older than a threshold is expected. It is not a wall-clock time and it is not a guarantee. Late data still arrives. The policy must say whether a late row is dropped, quarantined, or used to revise a published bar. Revision is the most dangerous option because it changes history; if you choose it, version the output and notify consumers. Determinism requires sorting by (event_time, event_id), not by arrival order, thread completion order or hash iteration order. The same tape must produce the same bytes on a laptop, a CI runner and a replay cluster. Wall-clock timestamps inside the output destroy that property.",
+   "href": "#/curriculum/deep-dive/data-pipeline-contracts#contract-three-time"
+  },
+  {
+   "kind": "deep-dive-section",
+   "id": "data-pipeline-contracts",
+   "anchor": "contract-four-quarantine-instead-of-deletion",
+   "title": "Contract four: quarantine instead of deletion",
+   "kicker": "Data pipeline contracts: from tape to trusted bar",
+   "heading": "Contract four: quarantine instead of deletion",
+   "text": "A rejected row is evidence. Keep the original line number, the raw key and a machine-readable reason. Quarantine is not a graveyard; it is a work queue. Useful reason codes are stable and specific: Two metrics follow immediately: rejection rate by reason, and time-to-empty for the quarantine queue. A pipeline that quarantines 30% of a feed is not healthy just because it did not crash. Row conservation is the first invariant: every input row is accepted or quarantined. If those totals do not reconcile, a row disappeared and no downstream number can be trusted.",
+   "href": "#/curriculum/deep-dive/data-pipeline-contracts#contract-four-quarantine-instead-of-deletion"
+  },
+  {
+   "kind": "deep-dive-section",
+   "id": "data-pipeline-contracts",
+   "anchor": "contract-five-bars-are-derived-not-observed",
+   "title": "Contract five: bars are derived, not observed",
+   "kicker": "Data pipeline contracts: from tape to trusted bar",
+   "heading": "Contract five: bars are derived, not observed",
+   "text": "A one-minute bar is an aggregation with a versioned definition. State: the bar size and alignment (UTC epoch milliseconds, not local midnight); whether it uses trades, quotes or midpoints; how open, high, low and close are selected when events share a timestamp; the VWAP rounding rule and the notional unit; how empty minutes are represented (omitted, forward-filled or null); how sessions, holidays and daylight-saving transitions are handled. Bar invariants are cheap and catch expensive bugs: volume equals the sum of accepted tick quantities; trade count equals the number of accepted ticks; low <= min(open, close) <= max(open, close) <= high; VWAP equals rounded notional divided by volume; every bar start is aligned to the configured size. Point-in-time correctness is a separate contract. A join must use the time a field became available, not the period it describes. A restated GDP number and a revised earnings estimate are different facts from their first prints. A feature that uses the later value is a time machine, and the backtest will love it.",
+   "href": "#/curriculum/deep-dive/data-pipeline-contracts#contract-five-bars-are-derived-not-observed"
+  },
+  {
+   "kind": "deep-dive-section",
+   "id": "data-pipeline-contracts",
+   "anchor": "contract-six-storage-and-snapshots",
+   "title": "Contract six: storage and snapshots",
+   "kicker": "Data pipeline contracts: from tape to trusted bar",
+   "heading": "Contract six: storage and snapshots",
+   "text": "The research layer should read immutable snapshots, not a mutable table that changes under a running experiment. Each snapshot needs a manifest with: dataset name and schema version; row counts by partition and by quarantine reason; content hashes of the canonical files; the code revision and configuration that produced it; the input snapshot or transport offset it came from; the creation time of the snapshot, not of the rows. Columnar formats such as Parquet and Arrow are the default for research because they scan cheaply and preserve types. Partition by date first, then symbol or venue only when the query pattern justifies it. Small files are a tax: compact them, but never rewrite history in place without a new snapshot id. Table formats add ACID commits and time travel. They do not remove the need for lineage. A transaction that commits garbage is still a transaction.",
+   "href": "#/curriculum/deep-dive/data-pipeline-contracts#contract-six-storage-and-snapshots"
+  },
+  {
+   "kind": "deep-dive-section",
+   "id": "data-pipeline-contracts",
+   "anchor": "contract-seven-orchestration-and-failure",
+   "title": "Contract seven: orchestration and failure",
+   "kicker": "Data pipeline contracts: from tape to trusted bar",
+   "heading": "Contract seven: orchestration and failure",
+   "text": "A scheduled task is not a pipeline. A pipeline has dependencies, idempotency, retries, alerting and a documented recovery path. Backfills overlap with live traffic, so the write path must be able to absorb a re-run of last Tuesday without duplicating it. Design for these failures: a poison message that crashes every retry; a partial write between two sinks; a schema change deployed by the producer at 02:00; a clock jump or a daylight-saving boundary; a partition that arrives six hours late; a corrupt file that passes the checksum because the checksum was computed after corruption; a downstream consumer that reads the directory while it is being written. The safe pattern is write-new, verify, then atomically publish a pointer. Never let consumers watch a half-written directory. Fail closed: if the new snapshot fails its invariants, keep serving the last verified snapshot and page a human.",
+   "href": "#/curriculum/deep-dive/data-pipeline-contracts#contract-seven-orchestration-and-failure"
+  },
+  {
+   "kind": "deep-dive-section",
+   "id": "data-pipeline-contracts",
+   "anchor": "contract-eight-lineage-and-governance",
+   "title": "Contract eight: lineage and governance",
+   "kicker": "Data pipeline contracts: from tape to trusted bar",
+   "heading": "Contract eight: lineage and governance",
+   "text": "Lineage answers three questions: where did this number come from, what else is affected if it is wrong, and who is allowed to use it. Column-level lineage is more useful than dataset-level lineage because it identifies the exact feature and report that inherited a bad field. Governance is part of engineering: record the licence and permitted use of every external dataset; keep personal or confidential fields out of research copies; enforce retention and deletion, including backups and caches; log who read or exported a restricted dataset; preserve evidence for audits and incidents; treat vendor SLA breaches as data-quality incidents with an owner. A dataset without a licence is not free; it is a liability with a download button.",
+   "href": "#/curriculum/deep-dive/data-pipeline-contracts#contract-eight-lineage-and-governance"
+  },
+  {
+   "kind": "deep-dive-section",
+   "id": "data-pipeline-contracts",
+   "anchor": "a-minimal-production-checklist",
+   "title": "A minimal production checklist",
+   "kicker": "Data pipeline contracts: from tape to trusted bar",
+   "heading": "A minimal production checklist",
+   "text": "Before a dataset is used for research, answer yes to all of these: [ ] The schema, units and null semantics are written down and versioned. [ ] Every input row is accepted or quarantined with a reason. [ ] Identity and duplicate policy are explicit and tested. [ ] Event, ingest and processing time are separate. [ ] The watermark and late-data policy are declared. [ ] Ordering is deterministic and independent of thread or hash order. [ ] Bars reconcile exactly to accepted ticks. [ ] The snapshot is immutable and has a manifest with hashes. [ ] A re-run or backfill is idempotent. [ ] Point-in-time joins use availability time. [ ] The code revision and config are recorded with the data. [ ] A failed run leaves consumers on the last verified snapshot. [ ] Licence, retention and access rules are recorded. If any box is unchecked, the correct status is \"unknown\", not \"probably fine\".",
+   "href": "#/curriculum/deep-dive/data-pipeline-contracts#a-minimal-production-checklist"
+  },
+  {
+   "kind": "deep-dive-section",
+   "id": "data-pipeline-contracts",
+   "anchor": "how-this-appears-in-an-interview",
+   "title": "How this appears in an interview",
+   "kicker": "Data pipeline contracts: from tape to trusted bar",
+   "heading": "How this appears in an interview",
+   "text": "Data-engineering interview questions are usually invariant questions in disguise. When asked how to ingest a feed, say the contract before the tool: \"I would land the raw bytes immutably, parse into a typed record, key it by source and event id, validate units and ranges, and quarantine rejects with a reason. I would sort by event time and id, define a watermark and a late-data policy, and publish an immutable snapshot with counts and hashes. The runner would be idempotent, so a retry cannot double-count. The first tests are row conservation, duplicate conflict handling, late-event policy and bar reconciliation.\" That answer demonstrates more production judgment than a list of vendor logos.",
+   "href": "#/curriculum/deep-dive/data-pipeline-contracts#how-this-appears-in-an-interview"
+  },
+  {
+   "kind": "deep-dive-section",
+   "id": "data-pipeline-contracts",
+   "anchor": "mapping-to-the-projects",
+   "title": "Mapping to the projects",
+   "kicker": "Data pipeline contracts: from tape to trusted bar",
+   "heading": "Mapping to the projects",
+   "text": "Contract Where it is exercised --- --- Strict schema and integer units P11 python/datapipe/pipeline.py, cpp/src/pipeline.cpp Duplicate and conflict policy P11 cases 02 and 04, both test suites Watermark and late data P11 case 03 and the generated tape Quarantine with reasons P11 quarantine.csv and report totals Deterministic ordering P11 canonical bundle and FNV-1a fingerprint Bar reconciliation P11 invariants and Python/C++ tests Immutable manifest P11 manifest.json with section hashes Replay determinism P01 order-book tape and P11 bundle comparison Point-in-time correctness M12 and P02 validation harness Incident response P10 reliability drills",
+   "href": "#/curriculum/deep-dive/data-pipeline-contracts#mapping-to-the-projects"
+  },
+  {
+   "kind": "deep-dive-section",
+   "id": "data-pipeline-contracts",
+   "anchor": "exercises",
+   "title": "Exercises",
+   "kicker": "Data pipeline contracts: from tape to trusted bar",
+   "heading": "Exercises",
+   "text": "Add a source column and change identity to (source, event_id). Add a case where the same id from two sources is legitimate and must not be deduplicated. Add a second late-data policy that revises a published bar. Version the bar and show which downstream manifest changes. Replace FNV-1a with SHA-256 and prove the manifest still matches the files. Add a partition key and write one file per (symbol, date). Make the merge deterministic regardless of file discovery order. Inject a schema change mid-tape and reject it before ingestion with a versioned error rather than a column shift. Build a tiny orchestration DAG that runs the Python and C++ pipelines, diffs their bundles and publishes only on a match. Add a point-in-time feature join and a deliberately leaky join, then show the backtest improvement that the leak creates.",
+   "href": "#/curriculum/deep-dive/data-pipeline-contracts#exercises"
+  },
+  {
+   "kind": "deep-dive-section",
+   "id": "data-pipeline-contracts",
+   "anchor": "further-reading",
+   "title": "Further reading",
+   "kicker": "Data pipeline contracts: from tape to trusted bar",
+   "heading": "Further reading",
+   "text": "M18 for the full topic list and invariants. P11 README and RUNBOOK for the runnable reference. P02 for the validation gate that consumes the pipeline's snapshots. P07 for protocol-level replay and gap recovery. P10 for incident command when a feed or a snapshot is wrong.",
+   "href": "#/curriculum/deep-dive/data-pipeline-contracts#further-reading"
+  },
+  {
+   "kind": "deep-dive",
    "id": "validation-gate",
    "title": "The validation gate",
    "kicker": "Curriculum · deep dive",
@@ -8095,6 +8563,6 @@
    "href": "#/curriculum/deep-dive/validation-gate#post-mortem-template"
   }
  ],
- "_sha256": "b275870618d67f5ff35ac2aff8783991b122d98c180676a5c1a8a400790dcb1a",
- "_bytes": 906163
+ "_sha256": "07ee618f91d2e547d463adedb2ded8030b54200211036ffc4930d0db42882228",
+ "_bytes": 986139
 }

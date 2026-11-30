@@ -173,10 +173,10 @@ def validate(data: dict[str, Any]) -> None:
     errors: list[str] = []
     modules = data["modules"]
     ids = [module["id"] for module in modules]
-    if len(modules) != 17:
-        errors.append(f"expected 17 modules, found {len(modules)}")
-    if sorted(module["number"] for module in modules) != list(range(1, 18)):
-        errors.append("module numbers must be exactly 1..17")
+    if len(modules) != 18:
+        errors.append(f"expected 18 modules, found {len(modules)}")
+    if sorted(module["number"] for module in modules) != list(range(1, 19)):
+        errors.append("module numbers must be exactly 1..18")
     if len(ids) != len(set(ids)):
         errors.append("module ids are not unique")
 

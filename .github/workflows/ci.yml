@@ -51,13 +51,19 @@ jobs:
         run: cargo test --manifest-path src-tauri/Cargo.toml --locked
 
   cpp:
-    name: C++23 replay (Linux)
+    name: C++23 projects (Linux)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Configure
+      - name: Configure P01
         run: cmake -S curriculum/projects/P01-order-book/cpp -B build/p01 -DCMAKE_BUILD_TYPE=Release
-      - name: Build
+      - name: Build P01
         run: cmake --build build/p01 --parallel 2
-      - name: Test
+      - name: Test P01
         run: ctest --test-dir build/p01 --output-on-failure
+      - name: Configure P11
+        run: cmake -S curriculum/projects/P11-data-pipeline/cpp -B build/p11 -DCMAKE_BUILD_TYPE=Release
+      - name: Build P11
+        run: cmake --build build/p11 --parallel 2
+      - name: Test P11
+        run: ctest --test-dir build/p11 --output-on-failure

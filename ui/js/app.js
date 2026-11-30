@@ -3398,7 +3398,7 @@ function viewSettings(route, signal) {
             <select class="select" id="curriculum-goal">
               ${CURRICULUM_GOALS.map((goal) => `<option value="${h(goal)}"${s.curriculum_goal === goal ? " selected" : ""}>${h(curriculumGoalLabel(goal))}</option>`).join("")}
             </select>
-            <p class="field-hint">Selects a focus strip on the curriculum page. All 17 modules stay available.</p>
+            <p class="field-hint">Selects a focus strip on the curriculum page. All 18 modules stay available.</p>
           </div>
 
           <label class="switch-row">
@@ -3969,7 +3969,7 @@ function searchResults(query) {
       { icon: "route", title: "Nine career tracks", kicker: "Reference", text: "Research, trading, technology, data, risk, legal, finance, operations, product.", href: "#/tracks" },
       { icon: "scale", title: "Compensation model", kicker: "Reference", text: "Base, bonus, PnL share and equity by band and track.", href: "#/comp" },
       { icon: "org", title: "Org charts", kicker: "Reference", text: "Current state and two scaling stages.", href: "#/org" },
-      { icon: "spark", title: "Quant systems curriculum", kicker: "Reference", text: "17 modules, 846 topics, 90 invariants and 10 projects with runnable code.", href: "#/curriculum" },
+      { icon: "spark", title: "Quant systems curriculum", kicker: "Reference", text: "18 modules, 957 topics, 106 invariants and 11 projects with runnable code.", href: "#/curriculum" },
     ]) items.push(item);
     return items.slice(0, 8);
   }

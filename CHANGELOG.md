@@ -8,23 +8,29 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
-- **Quant systems curriculum** (`curriculum/`): 17 modules in dependency order,
-  877 topics, 96 invariants, a validation gate, two deep dives and ten projects.
-  The curriculum is generated into `curriculum/curriculum.json` and embedded in
-  the offline content bundle as content edition 1.1.0.
+- **Quant systems curriculum** (`curriculum/`): 18 modules in dependency order,
+  957 topics, 106 invariants, a validation gate, three deep dives and eleven
+  projects. The curriculum is generated into `curriculum/curriculum.json` and
+  embedded in the offline content bundle as content edition 1.2.0.
 - **Runnable projects**: P01 order book (Python and C++23 with byte-identical
   replay), P02 validation (purged walk-forward, multiple testing, deflated
   Sharpe, costs and capacity), P03 fixed income (curve bootstrap, DV01, key-rate
   and butterfly risk), P04 FX/commodities (CIP, basis, carry, triangular
-  arbitrage, roll yield) and P05 execution (TWAP/VWAP/POV/Almgren-Chriss cost
-  and capacity). P06-P10 ship executable specifications and acceptance
-  contracts with README and RUNBOOK files.
+  arbitrage, roll yield), P05 execution (TWAP/VWAP/POV/Almgren-Chriss cost and
+  capacity) and P11 data engineering (deterministic Python and C++23 ingestion,
+  quarantine, bars and lineage manifests). P06-P10 ship executable
+  specifications and acceptance contracts with README and RUNBOOK files.
+- **Data engineering module** (`M18`): ingestion and transport, data contracts,
+  duplicate and idempotency policy, event time and watermarks, storage and table
+  layouts, orchestration, quality and lineage, and point-in-time bar/feature
+  construction. Includes the `data-pipeline-contracts` deep dive and P11's
+  shared golden cases, Python/C++ tests and generated report.
 - **Curriculum app view**: module and project pages, README/RUNBOOK tabs,
   validation gate, deep dives, goal focus, completion progress, reset and
   search across modules, topic groups, projects, docs and deep-dive sections.
 - **Settings schema v2**: `curriculum_goal` and `curriculum_hide_completed`,
   with a v1-to-v2 migration and sanitisation in both JavaScript and Rust.
-- **Regression suite** (`tests/`): 115 Python tests across P01-P05 and the
+- **Regression suite** (`tests/`): 126 Python tests across P01-P05, P11 and the
   app/curriculum contract, plus curriculum and content verifiers.
 - **Curriculum QA**: `tools/build_curriculum.py`, `tools/verify_curriculum.py`
   and expanded `tools/verify_content.py` checks for counts, links, LF-only
@@ -32,7 +38,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
-- Content edition is now 1.1.0; `updates/manifest.json` and the embedded seed
+- Content edition is now 1.2.0; `updates/manifest.json` and the embedded seed
   are rebuilt together.
 - The portable Windows package excludes the crate's mobile/FFI cdylib, keeping
   the download near 2.7 MB.

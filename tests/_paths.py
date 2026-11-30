@@ -13,6 +13,7 @@ PATHS = [
     ROOT / "curriculum" / "projects" / "P03-fixed-income" / "python",
     ROOT / "curriculum" / "projects" / "P04-fx-commodities" / "python",
     ROOT / "curriculum" / "projects" / "P05-execution" / "python",
+    ROOT / "curriculum" / "projects" / "P11-data-pipeline" / "python",
     ROOT / "tools",
     ROOT / "curriculum",
 ]

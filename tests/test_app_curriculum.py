@@ -115,9 +115,9 @@ class CurriculumBundleTest(unittest.TestCase):
         self.assertGreaterEqual(invariants, 90)
 
     def test_modules_are_complete_and_ordered(self) -> None:
-        self.assertEqual(len(self.modules), 17)
-        self.assertEqual(sorted(module["number"] for module in self.modules), list(range(1, 18)))
-        self.assertEqual(len(self.module_ids), 17)
+        self.assertEqual(len(self.modules), 18)
+        self.assertEqual(sorted(module["number"] for module in self.modules), list(range(1, 19)))
+        self.assertEqual(len(self.module_ids), 18)
         for module in self.modules:
             with self.subTest(module=module["id"]):
                 self.assertTrue(module["title"].strip())
@@ -135,7 +135,7 @@ class CurriculumBundleTest(unittest.TestCase):
                     self.assertIn(prerequisite, self.module_ids | {"gate-validation"})
 
     def test_projects_have_embedded_docs_and_full_runbooks(self) -> None:
-        self.assertEqual(len(self.projects), 10)
+        self.assertEqual(len(self.projects), 11)
         for project in self.projects:
             with self.subTest(project=project["id"]):
                 self.assertIn(project["status"], {"implemented", "planned"})
@@ -157,7 +157,7 @@ class CurriculumBundleTest(unittest.TestCase):
 
     def test_implemented_and_planned_split_is_explicit(self) -> None:
         status = {project["id"]: project["status"] for project in self.projects}
-        for project_id in ("P01", "P02", "P03", "P04", "P05"):
+        for project_id in ("P01", "P02", "P03", "P04", "P05", "P11"):
             self.assertEqual(status[project_id], "implemented")
         for project_id in ("P06", "P07", "P08", "P09", "P10"):
             self.assertEqual(status[project_id], "planned")

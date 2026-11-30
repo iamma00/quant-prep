@@ -12,6 +12,10 @@
 *.css text eol=lf
 *.html text eol=lf
 *.json text eol=lf
+*.csv text eol=lf
+*.cpp text eol=lf
+*.hpp text eol=lf
+*.h text eol=lf
 *.svg text eol=lf
 *.xml text eol=lf
 *.tape text eol=lf

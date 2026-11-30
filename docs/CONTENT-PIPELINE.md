@@ -67,7 +67,7 @@ earlier parts. Do not replace it.
 | Glossary terms | 67 | app glossary, workbook |
 | Checklists | 2 | app checklists |
 | Document parts/chapters | 12 / 61 | app reader, search |
-| Curriculum | 17 modules, 10 projects | app curriculum, search |
+| Curriculum | 18 modules, 11 projects | app curriculum, search |
 
 The parser is intentionally conservative: it fails loudly when a heading or
 table it depends on disappears. That is better than silently shipping a bundle

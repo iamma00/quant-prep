@@ -100,4 +100,4 @@ The market pays for discipline and charges for narrative. Process controls are c
 
 ## Next step
 
-Return to the [curriculum map](../README.md) and start the validation gate.
+Continue with [M18 · Market data engineering and lineage](m18-market-data-engineering-and-lineage.md).

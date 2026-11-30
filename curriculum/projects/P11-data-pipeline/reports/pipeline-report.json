@@ -1,0 +1,99 @@
+{
+ "cases": [
+  {
+   "accepted": 8,
+   "bars": 3,
+   "case": "01-clean",
+   "deterministic": true,
+   "errors": [],
+   "fingerprint": "2c3f389ab2c5fa95",
+   "input": 8,
+   "invariants": "pass",
+   "quarantined": 0,
+   "reasons": {}
+  },
+  {
+   "accepted": 3,
+   "bars": 3,
+   "case": "02-duplicates",
+   "deterministic": true,
+   "errors": [],
+   "fingerprint": "43025ecf1eec1212",
+   "input": 6,
+   "invariants": "pass",
+   "quarantined": 3,
+   "reasons": {
+    "DUPLICATE": 1,
+    "DUPLICATE_CONFLICT": 2
+   }
+  },
+  {
+   "accepted": 4,
+   "bars": 2,
+   "case": "03-late",
+   "deterministic": true,
+   "errors": [],
+   "fingerprint": "09a259401f8f1c3c",
+   "input": 6,
+   "invariants": "pass",
+   "quarantined": 2,
+   "reasons": {
+    "LATE_EVENT": 2
+   }
+  },
+  {
+   "accepted": 3,
+   "bars": 1,
+   "case": "04-invalid",
+   "deterministic": true,
+   "errors": [],
+   "fingerprint": "5ef0680f3ddf0099",
+   "input": 12,
+   "invariants": "pass",
+   "quarantined": 9,
+   "reasons": {
+    "BAD_PRICE": 1,
+    "BAD_QTY": 1,
+    "BAD_SIDE": 1,
+    "BAD_TIMESTAMP": 1,
+    "BAD_VENUE": 1,
+    "EVENT_AFTER_INGEST": 1,
+    "LATE_EVENT": 1,
+    "MALFORMED_ROW": 1,
+    "UNKNOWN_SYMBOL": 1
+   }
+  }
+ ],
+ "config": {
+  "bar_ms": 60000,
+  "lateness_ms": 5000,
+  "max_skew_ms": 1000,
+  "symbols": [
+   "BTCUSD",
+   "ETHUSD",
+   "SOLUSD"
+  ]
+ },
+ "reasons": {
+  "BAD_PRICE": 1,
+  "BAD_QTY": 1,
+  "BAD_SIDE": 1,
+  "BAD_TIMESTAMP": 1,
+  "BAD_VENUE": 1,
+  "DUPLICATE": 1,
+  "DUPLICATE_CONFLICT": 2,
+  "EVENT_AFTER_INGEST": 1,
+  "LATE_EVENT": 3,
+  "MALFORMED_ROW": 1,
+  "UNKNOWN_SYMBOL": 1
+ },
+ "totals": {
+  "accepted": 18,
+  "bars": 9,
+  "cases": 4,
+  "input": 32,
+  "invariant_failures": 0,
+  "nondeterministic": 0,
+  "quarantined": 14
+ }
+}

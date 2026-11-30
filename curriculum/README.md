@@ -2,7 +2,7 @@
 
 A reproducible path from discrete mathematics and stochastic calculus to production trading systems. The curriculum is project-first: a module is not complete until something runs, fails, is fixed and is explained.
 
-**17 modules · 877 topics · 96 invariants · 10 projects · 6 phases**
+**18 modules · 957 topics · 106 invariants · 11 projects · 6 phases**
 
 The published app embeds the same structured bundle (`curriculum.json`), so the printable pages, the project index and the offline app cannot drift apart.
 
@@ -37,6 +37,7 @@ The mathematics, data and systems vocabulary everything else assumes.
 | M12 | [Researcher computing and data engineering](modules/m12-researcher-computing-and-data-engineering.md) | 64 | 6 | P02 |
 | M13 | [Core developer and operating-system knowledge](modules/m13-core-developer-and-operating-system-knowledge.md) | 118 | 5 | P01 |
 | M14 | [Rust and modern C++ systems](modules/m14-rust-and-modern-c-systems.md) | 77 | 5 | P01 |
+| M18 | [Market data engineering and lineage](modules/m18-market-data-engineering-and-lineage.md) | 80 | 10 | P11 |
 
 ### Probability, stochastic calculus and pricing
 
@@ -104,6 +105,7 @@ Law, communication, psychology and the habits that keep an edge honest.
 | P08 | [Counterparty exposure and CVA engine](projects/P08-counterparty/README.md) | planned | Python, C++ optional | m05-credit-counterparty |
 | P09 | [Causal and robust ML research pipeline](projects/P09-ml/README.md) | planned | Python | m07-ml, gate-validation, m12-research-computing |
 | P10 | [Production reliability and incident command](projects/P10-reliability/README.md) | planned | Rust, Python, shell | m09-legal-regulatory, m13-core-developer, m14-rust-cpp, m17-psychology |
+| P11 | [Deterministic market-data pipeline](projects/P11-data-pipeline/README.md) | implemented | Python 3.12+, C++23, CMake | m18-data-engineering, m12-research-computing, m13-core-developer |
 
 Each project owns a runbook with the same shape: setup, test, benchmark, profile, clean, reproduce, analyze, present and post-mortem.
 
@@ -112,7 +114,7 @@ Each project owns a runbook with the same shape: setup, test, benchmark, profile
 | Phase | Weeks | Modules | Project | Outcome |
 |---|---|---|---|---|
 | Phase 0 · Orientation | 1 | m01-discrete-math, m13-core-developer | P01 | Read the map; run P01 in Python and C++; explain price-time priority and three invariants. |
-| Phase 1 · Foundations and validation | 2-6 | m12-research-computing, m14-rust-cpp, gate-validation | P02 | A reproducible validation report with purged folds, deflated Sharpe and a negative-results entry. |
+| Phase 1 · Foundations and validation | 2-6 | m12-research-computing, m18-data-engineering, m14-rust-cpp, gate-validation | P02/P11 | A reproducible validation report plus a deterministic Python/C++ data pipeline with quarantine, bars, a manifest and a negative-results entry. |
 | Phase 2 · Rates and FX | 7-12 | m02-stochastic-calculus, m03-fixed-income, m04-fx-commodities, m08-economics | P03/P04 | A bootstrapped curve, a DV01-neutral butterfly and an FX carry/basis decomposition. |
 | Phase 3 · Pricing and credit | 13-18 | m06-derivatives, m05-credit-counterparty | P06/P08 | Three pricing methods agree in a limit; a surface is arbitrage-checked; CVA is computed for a small book. |
 | Phase 4 · Execution and protocols | 19-26 | m10-protocols, m11-execution | P05/P07 | A deterministic feed replay and an execution scheduler with cost decomposition. |
@@ -122,13 +124,13 @@ Each project owns a runbook with the same shape: setup, test, benchmark, profile
 
 | # | Priority | Status | Detail |
 |---|---|---|---|
-| 1 | Implement project code | started | P01-P05 are implemented with tests and reports; P06-P10 have executable specifications and runbooks. P06 is the next build. |
-| 2 | Add a complete test suite | started | P01 has Python and C++ tests plus cross-language replay cases. P02-P05 have deterministic unit tests. App tests and CI wiring are next. |
+| 1 | Implement project code | started | P01-P05 and P11 are implemented with tests and reports; P06-P10 have executable specifications and runbooks. P06 is the next build. |
+| 2 | Add a complete test suite | started | P01 and P11 have Python and C++ tests plus cross-language byte comparisons. P02-P05 have deterministic unit tests. App tests and CI wiring cover both surfaces. |
 | 3 | Add statistical validation modules | implemented | Multiple testing, purged walk-forward, probabilistic/deflated Sharpe, cost/capacity and negative-result logging live in P02. |
 | 4 | Add state schema and migration | planned | Version every local store, write forward migrations and test old snapshots before adding more local data. |
 | 5 | Improve app observability | planned | Health, state, feed, search, backup and error diagnostics with a redacted export. |
 | 6 | Add fixed-income and FX modules | implemented | P03 bootstraps and reprices a curve with DV01 and key-rate risk; P04 implements CIP, basis, carry, triangular checks and commodity carry. |
-| 7 | Add implementation runbooks | implemented | P01-P10 have setup, test, benchmark, profile, clean, reproduce, analyze, present and post-mortem sections; P01-P05 also have generated reports. |
+| 7 | Add implementation runbooks | implemented | P01-P11 have setup, test, benchmark, profile, clean, reproduce, analyze, present and post-mortem sections; P01-P05 and P11 also have generated reports. |
 
 ## Twenty highest-value additions
 
@@ -145,15 +147,15 @@ Each project owns a runbook with the same shape: setup, test, benchmark, profile
 | 9 | Numerical methods for PDEs and Monte Carlo | m06 / P06 | specified |
 | 10 | Causal and robust machine learning | m07 / P09 | specified |
 | 11 | Project and model failure logs | Gate V / P02 | started |
-| 12 | Alternative-data governance | m09 / m12 | specified |
-| 13 | Clock, timestamp, packet-loss and replay correctness | m10 / P07 | specified |
+| 12 | Alternative-data governance | m18 / m09 | specified |
+| 13 | Clock, timestamp, packet-loss and replay correctness | m18 / P11 | implemented |
 | 14 | P&L attribution | m06 / P06 | specified |
 | 15 | Pre-mortem and post-mortem exercises | m16 / P10 | specified |
 | 16 | Interview communication drills | m16 | specified |
 | 17 | Legal and compliance boundaries | m09 | specified |
 | 18 | Distributed systems and failover | m10 / P07 | specified |
 | 19 | Measurement and statistical benchmarking | m13 / P01 | started |
-| 20 | Reproducibility and data lineage | m12 / P02 | started |
+| 20 | Reproducibility and data lineage | m18 / P11 | implemented |
 
 ## Repository commands
 

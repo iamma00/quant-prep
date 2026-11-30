@@ -22,7 +22,7 @@ MD = fd.MD_PATH
 OUT = APP / "src-tauri" / "resources" / "seed.json"
 DIAGRAMS = APP / "src-tauri" / "resources" / "diagrams"
 CURRICULUM = APP / "curriculum" / "curriculum.json"
-CONTENT_VERSION = "1.1.0"
+CONTENT_VERSION = "1.2.0"
 APP_MIN_VERSION = "0.1.0"
 
 DIAGRAM_ORDER = [
@@ -403,7 +403,7 @@ def main() -> None:
     size = OUT.stat().st_size
     print("wrote", OUT)
     print("content_version", seed["content_version"])
-    print("bytes", size, "sha256", seed["_sha256"])
+    print("bytes", size, "sha256", hashlib.sha256(OUT.read_bytes()).hexdigest())
     print("chapters", seed["stats"]["chapters"], "search blocks", len(seed["search"]), "words", seed["stats"]["words"])
     print(
         "curriculum",

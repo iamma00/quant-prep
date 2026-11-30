@@ -111,12 +111,12 @@ compiled-in seed. Neither touches your settings, reading marks or checklists.
 ```json
 {
   "schema_version": 1,
-  "content_version": "1.1.0",
+  "content_version": "1.2.0",
   "app_min_version": "0.1.0",
   "bundle_url": "https://raw.githubusercontent.com/iamma00/quant-prep/main/src-tauri/resources/seed.json",
   "bundle_sha256": "<64 lowercase hex characters>",
-  "bundle_size": 950687,
-  "notes": "Curriculum edition: 17 modules, 877 topics, 96 invariants, 10 projects and two deep dives.",
+  "bundle_size": 1033276,
+  "notes": "Curriculum edition: 18 modules, 957 topics, 106 invariants, 11 projects and three deep dives.",
   "published_at": "2026-11-24T00:00:00Z"
 }
 ```
@@ -147,7 +147,7 @@ The script reads the actual `seed.json`, computes the hash and size, and writes
    ```bash
    python tools/make_manifest.py --notes "Added X; clarified Y"
    git add src-tauri/resources/seed.json updates/manifest.json
-   git commit -m "content: v1.1.0 — added X"
+   git commit -m "content: v1.2.0 — added X"
    git push
    ```
 
@@ -158,7 +158,7 @@ The script reads the actual `seed.json`, computes the hash and size, and writes
 GitHub's raw CDN may serve a cached copy for a few minutes. A forced check
 bypasses the app's ETag cache but not the CDN; if you need immediate rollout,
 publish the bundle under a new versioned path (for example
-`updates/bundles/seed-1.1.0.json`) and point the manifest at it. Any host is
+`updates/bundles/seed-1.2.0.json`) and point the manifest at it. Any host is
 allowed if it is the manifest's own host, so a self-hosted mirror works too.
 
 ## Edge cases and what happens
@@ -206,7 +206,7 @@ convenience. A static file server is enough:
 
 ```text
 https://updates.example.com/quant/manifest.json
-https://updates.example.com/quant/seed-1.1.0.json
+https://updates.example.com/quant/seed-1.2.0.json
 ```
 
 The bundle URL in the manifest must be reachable over HTTPS (or HTTP on
